@@ -1,9 +1,10 @@
 # Network template: forward CloudFront-Viewer-Address to the API Gateway origin
 
-> **Status**: Locked 2026-11-08 (reopened after runtime verification and re-locked the same day). Disposition: **already satisfied on Regional APIs**; not available on edge-optimized APIs. #9 makes no template change and is closed when #10 and the ingress documentation ship.
+> **Status**: **Closed 2026-12-08.** See [CLOSED.md](CLOSED.md). Locked 2026-11-08 (reopened after runtime verification and re-locked the same day). Disposition: **already satisfied on Regional APIs**; not available on edge-optimized APIs. #9 makes no template change and is closed when #10 and the ingress documentation ship (both shipped in v0.0.46).
 > **Issue**: [ISSUE.md](ISSUE.md) (GitHub #9)
 > **Verification note (2026-11-08)**: runtime checks in account 458901159113 / us-east-2 (results in [#10 PLAN.md, Section 2.1](../0-0-46-network-template-apioriginprotection-origin/PLAN.md)) show the managed policy already delivers `CloudFront-Viewer-Address` to a Regional API and overwrites a viewer-sent value. The original premise of the issue is false for Regional APIs. Decisions 2, 3, and 6 were superseded by Decision 9.
 > **Reviewed against**: `dev` at `a79a109` (v0.0.45 release) on 2026-11-08. Working tree has only the unreleased `v0.0.46` CHANGELOG header and two new untracked spec folders (#9, #10).
+> **Re-reviewed for closure**: `dev` at `4a4edb4` (v0.0.47 release) on 2026-12-08. No change since `a79a109` affects this plan (see [CLOSED.md](CLOSED.md)).
 
 ## 1. Summary
 

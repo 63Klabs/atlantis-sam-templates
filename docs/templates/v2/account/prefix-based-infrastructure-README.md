@@ -2,7 +2,7 @@
 
 Combined prefix-based IAM Service Roles and Managed Policies for Pipeline and Storage management, plus optional shared Cache-Data resources — Assembled from reusable modules.
 
-**Version:** v2.0.2/2026-10-13  
+**Version:** v2.0.3/2026-12-08  
 **Template:** [templates/v2/account/prefix-based-infrastructure.yml](../../../../templates/v2/account/prefix-based-infrastructure.yml)
 
 ## Overview
@@ -334,7 +334,7 @@ All resources are assembled from module snippets via `AWS::Include`.
 
 Type: AWS::IAM::Role (via AWS::Include)
 
-Prefix-scoped CloudFormation service role for Pipeline Management, assumed by `cloudformation.amazonaws.com`.
+Prefix-scoped CloudFormation service role for Pipeline Management, assumed by `cloudformation.amazonaws.com`. Includes `LogGroupsDescribeAll`, which grants `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type) so CloudFormation Early Validation can check for existing log groups.
 
 **Module Source:** `templates/v2/modules/management-roles/pipeline-mgmt-role.yml`
 
@@ -350,7 +350,7 @@ Managed policy granting `iam:PassRole` for the pipeline management service role.
 
 Type: AWS::IAM::Role (via AWS::Include)
 
-Prefix-scoped CloudFormation service role for Storage Management. Its S3 module read access (`S3ModuleBucketGetObject`) grants namespace-wide read, covering the `cache-data/` module path.
+Prefix-scoped CloudFormation service role for Storage Management. Its S3 module read access (`S3ModuleBucketGetObject`) grants namespace-wide read, covering the `cache-data/` module path. Includes `LogGroupsDescribeAll`, which grants `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type).
 
 **Module Source:** `templates/v2/modules/management-roles/storage-mgmt-role.yml`
 

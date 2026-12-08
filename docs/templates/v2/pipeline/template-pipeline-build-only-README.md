@@ -2,8 +2,8 @@
 
 Simplified AWS CodePipeline with only Source and Build stages (no CloudFormation deployment).
 
-**Version:** v2.0.7  
-**Last Updated:** 2026-08-15  
+**Version:** v2.0.8  
+**Last Updated:** 2026-12-08  
 **Template:** [templates/v2/pipeline/template-pipeline-build-only.yml](../../../../templates/v2/pipeline/template-pipeline-build-only.yml)
 
 ## Overview
@@ -428,7 +428,7 @@ Condition: IsNotDevelopment
 Service role for CodeBuild to access resources during the build phase.
 
 **Key Permissions:**
-- **Logs**: Full access to CodeBuild log group
+- **Logs**: Full access to its CodeBuild log group and that group's log streams (granted by two statements, one on the log group ARN and one on the log stream ARN)
 - **Artifacts**: Read/write access to S3 artifacts bucket
 - **SSM**: Read/write access to Parameter Store hierarchy
 - **S3 Assets**: Copy assets to S3 buckets by path, application tag, or deployment tag
@@ -495,7 +495,7 @@ Condition: IsPromoteEnabledAndNotDev
 Sourced from the `promote-service-role.yml` module via `AWS::Include`. This is the **sole** cross-account writer for promotion — the `CodeBuildServiceRole` is never granted cross-account promotion write permissions. Only created when `PromoteTargetStageId` is non-empty (promotion enabled) and `DeployEnvironment` is not `DEV`.
 
 **Key Permissions:**
-- **Logs**: Full access to its own CloudWatch log group (`PromoteLogGroup`)
+- **Logs**: Full access to its CodeBuild log group (`PromoteLogGroup`) and that group's log streams (granted by two statements, one on the log group ARN and one on the log stream ARN)
 - **Read local SourceArtifact**: Read access to the local `S3ArtifactsBucket` (to read the pipeline's SourceArtifact)
 - **Write promotion to target**: `s3:PutObject`, `s3:GetObject`, `s3:GetObjectVersion` scoped to `arn:aws:s3:::<resolved PromoteTargetBucket>/promotions/*` only (plus `s3:PutObjectAcl` when the target bucket ownership is not enforced)
 

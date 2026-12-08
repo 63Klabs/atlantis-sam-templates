@@ -2,11 +2,11 @@
 
 AWS CodePipeline triggered by a promoted source artifact arriving in S3 - the "receiving" side of cross-account (or same-account) stage-to-stage promotion.
 
-**Version:** v2.0.1  
-**Last Updated:** 2026-11-09  
+**Version:** v2.0.2  
+**Last Updated:** 2026-12-08  
 **Template:** [templates/v2/pipeline/template-pipeline-s3-source.yml](../../../../templates/v2/pipeline/template-pipeline-s3-source.yml)
 
-> **Released template:** This template is at v2.0.1 and is no longer in development mode (it is past PATCH = 0). Changes are released as PATCH increments (or a new versioned file for breaking changes) rather than applied in place.
+> **Released template:** This template is at v2.0.2 and is no longer in development mode (it is past PATCH = 0). Changes are released as PATCH increments (or a new versioned file for breaking changes) rather than applied in place.
 
 ## Overview
 
@@ -569,7 +569,7 @@ Service role for CodePipeline to access resources during pipeline execution. Def
 Type: AWS::IAM::Role  
 Module: `templates/v2/modules/pipeline/codebuild-service-role.yml`
 
-Service role for the Build stage CodeBuild project. Same module used by the origin templates, providing logs, artifacts, Parameter Store, and static-host bucket access.
+Service role for the Build stage CodeBuild project. Same module used by the origin templates, providing logs, artifacts, Parameter Store, and static-host bucket access. The role has full access to its CodeBuild log group and that group's log streams, granted by two statements: one on the log group ARN and one on the log stream ARN.
 
 ### PostDeployServiceRole
 
@@ -577,7 +577,7 @@ Type: AWS::IAM::Role
 Condition: IsPostDeployEnabledAndNotDev  
 Module: `templates/v2/modules/pipeline/postdeploy-service-role.yml`
 
-Service role for the PostDeploy CodeBuild project. Only created when `PostDeployStageEnabled="true"`. Mirrors `CodeBuildServiceRole` permissions so Build and PostDeploy stages have consistent capabilities.
+Service role for the PostDeploy CodeBuild project. Only created when `PostDeployStageEnabled="true"`. Mirrors `CodeBuildServiceRole` permissions so Build and PostDeploy stages have consistent capabilities. The role has full access to its CodeBuild log group and that group's log streams, granted by two statements: one on the log group ARN and one on the log stream ARN.
 
 ### CodeDeployServiceRole
 
@@ -591,7 +591,7 @@ Service role passed to application infrastructure for Lambda function deployment
 Type: AWS::IAM::Role  
 Module: `templates/v2/modules/pipeline/cloudformation-svc-role.yml`
 
-Service role for CloudFormation to create and manage the application infrastructure stack. Same module used by the origin templates.
+Service role for CloudFormation to create and manage the application infrastructure stack. Same module used by the origin templates. In addition to its limited CRUD access to log groups, the role is granted `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type).
 
 **Secrets Manager Access:**
 The role includes two Secrets Manager policy statements:
@@ -608,7 +608,7 @@ Type: AWS::IAM::Role
 Condition: IsPromoteEnabledAndNotDev  
 Module: `templates/v2/modules/pipeline/promote-service-role.yml`
 
-Sole cross-account writer for chained promotion. Only created when `PromoteTargetStageId` is non-empty and the environment is not `DEV`. Read access is scoped to the local `S3ArtifactsBucket` (to read the `SourceArtifact`); write access is scoped to `promotions/*` on the resolved `PromoteTargetBucket`. Neither `CodeBuildServiceRole` nor `PostDeployServiceRole` is granted this cross-account write permission.
+Sole cross-account writer for chained promotion. Only created when `PromoteTargetStageId` is non-empty and the environment is not `DEV`. Read access is scoped to the local `S3ArtifactsBucket` (to read the `SourceArtifact`); write access is scoped to `promotions/*` on the resolved `PromoteTargetBucket`. Neither `CodeBuildServiceRole` nor `PostDeployServiceRole` is granted this cross-account write permission. The role has full access to its CodeBuild log group (`PromoteLogGroup`) and that group's log streams, granted by two statements: one on the log group ARN and one on the log stream ARN.
 
 ### PromotionSourceEventServiceRole
 

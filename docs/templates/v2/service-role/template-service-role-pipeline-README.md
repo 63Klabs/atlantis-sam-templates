@@ -2,8 +2,8 @@
 
 Prefix-based IAM service role for deploying and managing CI/CD pipeline infrastructure.
 
-**Version:** v0.0.19  
-**Last Updated:** 2026-08-10  
+**Version:** v0.0.20  
+**Last Updated:** 2026-12-08  
 **Template:** [templates/v2/service-role/template-service-role-pipeline.yml](../../../../templates/v2/service-role/template-service-role-pipeline.yml)
 
 > **NOTE:** This template is deprecated in favor of deploying prefix-based infrastructure during account administration set-up. Account Admins, see: [Atlantis DevOps Platform Administration Guide](https://github.com/63Klabs/atlantis-platform-admin)
@@ -320,10 +320,11 @@ CloudFormation service role for deploying and managing pipeline infrastructure.
    - Actions: All S3 actions
    - Scoped to: Buckets with `${S3OrgPrefix}-${Prefix}-*` or `${Prefix}-${Region}-${Account}-*` pattern
 
-4. **CloudWatch Logs** (`ManageLogsByResourcePrefix`)
+4. **CloudWatch Logs** (`ManageLogsByResourcePrefix`, `LogGroupsDescribeAll`)
    - Full log management for CodeBuild log groups
    - Actions: All logs actions
    - Scoped to: `/aws/codebuild/${Prefix}-*`
+   - `LogGroupsDescribeAll` grants `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type) so CloudFormation Early Validation can check for existing log groups
 
 5. **CodePipeline** (`ManageCodePipelineByResourcePrefix`)
    - Full CodePipeline management

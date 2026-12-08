@@ -2,8 +2,8 @@
 
 Prefix-based IAM service role for deploying and managing storage infrastructure (S3, DynamoDB).
 
-**Version:** v0.0.4  
-**Last Updated:** 2026-08-10  
+**Version:** v0.0.5  
+**Last Updated:** 2026-12-08  
 **Template:** [templates/v2/service-role/template-service-role-storage.yml](../../../../templates/v2/service-role/template-service-role-storage.yml)
 
 > **NOTE:** This template is deprecated in favor of deploying prefix-based infrastructure during account administration set-up. Account Admins, see: [Atlantis DevOps Platform Administration Guide](https://github.com/63Klabs/atlantis-platform-admin)
@@ -330,10 +330,11 @@ CloudFormation service role for deploying and managing storage infrastructure.
    - Scoped to: `arn:aws:cloudwatch:${Region}:${Account}:alarm:${Prefix}-*`
    - Use case: Alarms for S3 and DynamoDB metrics
 
-5. **CloudWatch Logs** (`LogGroupsLimitedCRUDThisDeploymentOnly`, `LogGroupsListAll`)
+5. **CloudWatch Logs** (`LogGroupsLimitedCRUDThisDeploymentOnly`, `LogGroupsListAll`, `LogGroupsDescribeAll`)
    - Limited log group management for Lambda functions
    - Actions: CreateLogGroup, DeleteLogGroup, PutRetentionPolicy, TagResource, etc.
    - Scoped to: `/aws/lambda/${Prefix}-*`
+   - `LogGroupsDescribeAll` grants `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type)
    - Use case: Log groups for Lambda event handlers
 
 6. **Lambda Functions** (`LambdaCRUDThisDeploymentOnly`)

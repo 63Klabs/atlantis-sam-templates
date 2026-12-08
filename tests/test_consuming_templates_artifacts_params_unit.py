@@ -46,9 +46,9 @@ SERVICE_ROLE_STORAGE_PATH = (
 
 # Expected bumped header version (major.minor.patch) for each template.
 EXPECTED_VERSIONS = {
-    PREFIX_BASED_PATH: "v2.0.2",
-    SERVICE_ROLE_PIPELINE_PATH: "v0.0.19",
-    SERVICE_ROLE_STORAGE_PATH: "v0.0.4",
+    PREFIX_BASED_PATH: "v2.0.3",
+    SERVICE_ROLE_PIPELINE_PATH: "v0.0.20",
+    SERVICE_ROLE_STORAGE_PATH: "v0.0.5",
 }
 
 # Expected constant parameter values shared across all three templates.

@@ -2581,13 +2581,13 @@ class TestCloudFrontFunctionBackwardCompatibility:
     """Tests for backward compatibility.
     Requirements: 10.1, 10.2, 10.3, 11.1"""
 
-    def test_template_version_is_v0_2_0(self, network_template):
-        """Template version should be v0.2.0 after v0.0.46 ApiOriginProtection origin changes. Req 10.1"""
+    def test_template_version_is_v0_2_1(self, network_template):
+        """Template version should be v0.2.1 after the v0.0.48 AllowedPattern YAML escape fix. Req 10.1"""
         # Read the raw file to check the version comment
         template_path = Path(__file__).parent.parent / "templates" / "v2" / "network" / "template-network-route53-cloudfront-s3-apigw.yml"
         content = template_path.read_text()
-        assert '# Version: v0.2.0/' in content, \
-            "Template version should be v0.2.0"
+        assert '# Version: v0.2.1/' in content, \
+            "Template version should be v0.2.1"
 
     @pytest.mark.parametrize("param_name", ALL_FUNCTION_PARAMS)
     def test_all_params_default_to_empty_string(self, network_template, param_name):

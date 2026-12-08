@@ -9,7 +9,7 @@ Pipeline templates provide continuous integration and continuous deployment (CI/
 ## Available Templates
 
 ### [template-pipeline.yml](template-pipeline-README.md)
-**Version:** v2.0.24 | **Last Updated:** 2026-11-09
+**Version:** v2.0.25 | **Last Updated:** 2026-12-08
 
 Full-featured CI/CD pipeline for AWS SAM deployments using AWS CodeCommit as the source repository. Includes Source, Build, Deploy, optional PostDeploy, and optional promotion (Approve-to-Promote + Promote) stages.
 
@@ -29,7 +29,7 @@ Full-featured CI/CD pipeline for AWS SAM deployments using AWS CodeCommit as the
 - Multi-stage promotion pipelines (e.g. test → beta → prod)
 
 ### [template-pipeline-github.yml](template-pipeline-github-README.md)
-**Version:** v2.0.6 | **Last Updated:** 2026-11-09
+**Version:** v2.0.7 | **Last Updated:** 2026-12-08
 
 CI/CD pipeline for AWS SAM deployments using GitHub as the source repository via AWS CodeConnections. Includes optional promotion (Approve-to-Promote + Promote) stages.
 
@@ -48,7 +48,7 @@ CI/CD pipeline for AWS SAM deployments using GitHub as the source repository via
 - Multi-stage promotion pipelines (e.g. test → beta → prod)
 
 ### [template-pipeline-build-only.yml](template-pipeline-build-only-README.md)
-**Version:** v2.0.7 | **Last Updated:** 2026-08-15
+**Version:** v2.0.8 | **Last Updated:** 2026-12-08
 
 Simplified pipeline with only Source and Build stages (no CloudFormation deployment). Ideal for build-and-copy workflows. Includes optional promotion (Approve-to-Promote + Promote) stages.
 
@@ -66,7 +66,7 @@ Simplified pipeline with only Source and Build stages (no CloudFormation deploym
 - Custom deployment workflows handled outside the pipeline
 
 ### [template-pipeline-s3-source.yml](template-pipeline-s3-source-README.md)
-**Version:** v2.0.1 | **Last Updated:** 2026-11-09
+**Version:** v2.0.2 | **Last Updated:** 2026-12-08
 
 S3-triggered "receiving" pipeline for cross-account (or same-account) promotion. Triggered by an EventBridge rule when an origin pipeline's Promote stage writes a promoted source archive (`source.zip`) into the account-wide artifacts bucket under `promotions/*`. Rebuilds and deploys from that archive with the same Build behavior as the origin pipelines, and can itself chain promotion onward (e.g. `beta` → `prod`).
 

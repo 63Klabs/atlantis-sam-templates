@@ -193,10 +193,10 @@ class TestInlinePolicySize:
 @pytest.mark.parametrize(
     "filename, expected_version",
     [
-        ("template-pipeline.yml", "v2.0.24"),
-        ("template-pipeline-github.yml", "v2.0.6"),
-        ("template-pipeline-s3-source.yml", "v2.0.1"),
-        ("template-pipeline-build-only.yml", "v2.0.7"),
+        ("template-pipeline.yml", "v2.0.25"),
+        ("template-pipeline-github.yml", "v2.0.7"),
+        ("template-pipeline-s3-source.yml", "v2.0.2"),
+        ("template-pipeline-build-only.yml", "v2.0.8"),
     ],
 )
 def test_template_version_header(filename, expected_version):

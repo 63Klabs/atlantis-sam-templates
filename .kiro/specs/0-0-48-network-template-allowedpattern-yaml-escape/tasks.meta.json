@@ -1,0 +1,188 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "test_no_bare_slash_escape failed on unfixed code (bug confirmed) with exactly two matches:\ntemplates/v2/network/template-network-route53-cloudfront-s3-apigw.yml:354: AllowedPattern: \"^$|^\\/$|^\\/[a-zA-Z0-9\\/_-]+[^\\/]$\"\ntemplates/v2/network/template-network-route53-cloudfront-s3-apigw.yml:376: AllowedPattern: \"^$|^\\/$|^\\/[a-zA-Z0-9\\/_-]+[^\\/]$\"",
+      "lastRunTimestamp": 1796758992359
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758938268
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758947056
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759004785
+      }
+    ],
+    "2. Write preservation tests (BEFORE implementing fix)": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758938565
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759008185
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759056625
+      }
+    ],
+    "3.1 Replace the escape on lines 354 and 376": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758938804
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759059847
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759091377
+      }
+    ],
+    "3.2 Bump the template version to v0.2.1": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758939034
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759094945
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759140617
+      }
+    ],
+    "3.3 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758939274
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759144413
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759171813
+      }
+    ],
+    "3.4 Verify preservation tests still pass": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758939521
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759175562
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759215803
+      }
+    ],
+    "4. Validate": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758939757
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759219375
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759336676
+      }
+    ],
+    "5. Update documentation for the modified template": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758940004
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759340109
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759386285
+      }
+    ],
+    "6. Update CHANGELOG.md": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758940256
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759389768
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759433052
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796758940472
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759436665
+      },
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759513904
+      }
+    ],
+    "3. Fix the `\\/` escape in the network template": [
+      {
+        "executionId": "30cca2b3-fa44-494b-a43d-b5d061a4be8b",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796759216034
+      }
+    ]
+  }
+}

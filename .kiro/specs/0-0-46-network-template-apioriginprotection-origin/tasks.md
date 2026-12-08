@@ -87,7 +87,7 @@ Notes for the implementer:
 
 ### 11. Release verification (manual)
 
-- [~] 11.1 Create a change set of the new network template against a stack deployed from v0.1.0 with `ApiOriginProtection="false"`, an empty revision, and `ViewerMinimumTlsVersion="TLSv1"` and confirm no resource change; a second change set with the default TLS value must show only the `MinimumProtocolVersion` modification on `CloudFrontDistribution`. Confirm the account and region with the user before creating anything, and delete test stacks afterward _(R13.1)_
+- [x] 11.1 Create a change set of the new network template against a stack deployed from v0.1.0 with `ApiOriginProtection="false"`, an empty revision, and `ViewerMinimumTlsVersion="TLSv1"` and confirm no resource change; a second change set with the default TLS value must show only the `MinimumProtocolVersion` modification on `CloudFrontDistribution`. Confirm the account and region with the user before creating anything, and delete test stacks afterward _(R13.1)_
 - [x] 11.2 Confirm the test account holds no leftover verification artifacts: no `xcme-zz-*` stacks, distributions, APIs, or secrets, and no test statements on `XCME-CfnSvcRole-Network-CloudFront-Mgmt` or on `xcme-Worker-cross-acct-test-CloudFormationSvcRole`. **Known open item:** `CloudFormationRolePolicy` on that role still contained `SecretsManagerCRUDThisDeploymentOnly` when this list was written _(R13.2)_
 
 ## Task Dependency Graph

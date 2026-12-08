@@ -67,6 +67,17 @@ Properties:
             Resource:
               Fn::Sub: "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/${Prefix}-${ProjectId}-${StageId}-Promote:*"
 
+          # CloudWatch Logs uses two ARN forms. The statement above uses the Log Stream ARN (ends in :*),
+          # which authorizes the log stream actions (CreateLogStream, PutLogEvents, GetLogEvents,
+          # DeleteLogStream). Log group actions need the plain Log Group ARN below. From April 26, 2027
+          # AWS no longer accepts a Log Stream ARN for log group actions. Keep both statements.
+          - Sid: "AllowPromoteToManageItsLogGroup"
+            Effect: Allow
+            Action:
+              - logs:*
+            Resource:
+              Fn::Sub: "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/${Prefix}-${ProjectId}-${StageId}-Promote"
+
           - Sid: "ReadSourceArtifact"
             Effect: Allow
             Action:

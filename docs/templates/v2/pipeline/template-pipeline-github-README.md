@@ -2,8 +2,8 @@
 
 AWS CodePipeline for automated SAM deployments from GitHub repositories using AWS CodeConnections.
 
-**Version:** v2.0.6  
-**Last Updated:** 2026-11-09  
+**Version:** v2.0.7  
+**Last Updated:** 2026-12-08  
 **Template:** [templates/v2/pipeline/template-pipeline-github.yml](../../../../templates/v2/pipeline/template-pipeline-github.yml)
 
 ## Overview
@@ -15,8 +15,9 @@ This template creates a complete CI/CD pipeline for AWS SAM applications using G
 1. **Source**: Monitors GitHub repository for changes to specified branch via CodeConnections
 2. **Build**: Executes buildspec.yml to build, test, and package the application
 3. **Deploy**: Creates and executes CloudFormation changeset to deploy infrastructure
-4. **ApproveToPromote** (Optional): Manual approval gate before promoting the build to the next stage
-5. **Promote** (Optional): Hands the built commit to the next stage (same or cross account/region) by writing it to the receiving account's S3 promotions area
+4. **PostDeploy** (Optional): Runs post-deployment tasks like integration tests or API documentation export
+5. **ApproveToPromote** (Optional): Manual approval gate before promoting the build to the next stage
+6. **Promote** (Optional): Hands the built commit to the next stage (same or cross account/region) by writing it to the receiving account's S3 promotions area
 
 ### Key Features
 
@@ -25,6 +26,7 @@ This template creates a complete CI/CD pipeline for AWS SAM applications using G
 - **Build Caching**: Local caching in CodeBuild for faster subsequent builds
 - **Modern Build Environment**: CodeBuild image upgraded to amazonlinux-x86_64-standard:5.0 (Amazon Linux 2023)
 - **Flexible Buildspec**: Supports local or S3-hosted buildspec files
+- **PostDeploy Stage**: Optional stage for integration tests, validation, and artifact export
 - **Promotion (Send to Next Stage)**: Optional, default-off Approve-to-Promote gate and Promote stage that hand the built commit to a downstream stage (same or cross account/region) via the receiving account's S3 promotions area
 - **Comprehensive Notifications**: Email notifications for pipeline start, success, and failure
 - **Security**: Least-privilege IAM roles with permissions boundary support
@@ -249,6 +251,61 @@ Path to CodeBuild buildspec file (local or S3).
 
 Best practice is to have a single buildspec file for all instances of an application.
 
+### Post Deploy Environment Information
+
+Parameters for optional PostDeploy stage configuration.
+
+> **Important:** The PostDeploy stage is designed for tasks that require the application infrastructure to be deployed first, such as integration tests, configuration validation, or exporting configurations. Pre-deployment tasks should be done in the Build stage.
+
+- [PostDeployStageEnabled](#postdeploystageenabled)
+- [PostDeployS3StaticHostBucket](#postdeploys3statichostbucket)
+- [PostDeployBuildSpec](#postdeploybuildspec)
+
+#### PostDeployStageEnabled
+
+Controls whether the PostDeploy stage is created.
+
+| Attribute | Setting |
+|-----------|---------|
+| Type | String |
+| Default | false |
+| Allowed Values | true, false |
+| Constraint Description | Must specify true or false. |
+
+When enabled, creates a final pipeline stage to run integration tests, configuration checks, or export configurations (such as OpenAPI specifications from API Gateway). Setting to 'true' creates PostDeployServiceRole, PostDeployProject, PostDeployLogGroup, and adds the PostDeploy stage to the pipeline.
+
+**Usage Patterns:**
+1. **API Documentation Export**: Export OpenAPI specs from deployed API Gateway to S3
+2. **Integration Testing**: Run integration tests against deployed endpoints
+3. **Configuration Validation**: Validate deployed resources meet requirements
+4. **Disabled** (default): No PostDeploy resources created, pipeline has only 3 stages (plus any promotion stages)
+
+#### PostDeployS3StaticHostBucket
+
+Optional S3 bucket for PostDeploy stage artifacts.
+
+| Attribute | Setting |
+|-----------|---------|
+| Type | String |
+| Default | "" (empty) |
+| Allowed Pattern | `^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$\|^$` |
+| Constraint Description | May only contain alphanumeric characters, dashes, and must begin and end with a letter or number. |
+
+Passed as `POST_DEPLOY_S3_STATIC_HOST_BUCKET` environment variable to the PostDeploy CodeBuild project. Used primarily to store artifacts that will be picked up by another process such as static API specification documentation or exported configuration files.
+
+#### PostDeployBuildSpec
+
+Path to PostDeploy buildspec file (local or S3).
+
+| Attribute | Setting |
+|-----------|---------|
+| Type | String |
+| Default | application-infrastructure/buildspec-postdeploy.yml |
+| Allowed Pattern | `^s3:\\/\\/[a-zA-Z0-9][a-zA-Z0-9\\-]{1,61}[a-zA-Z0-9]\\/.*$\|^([a-zA-Z0-9][a-zA-Z0-9_\\-\\/]*)?(buildspec-postdeploy\\.yml)$\|^$` |
+| Constraint Description | Must be a valid S3 URI or a local path ending with 'buildspec-postdeploy.yml'. For example, 'buildspec-postdeploy.yml', 'application-infrastructure/buildspec-postdeploy.yml' or 's3://mybucket/buildspec-postdeploy.yml'. May not be empty. |
+
+Best practice is to have a single file for all instances of an application. Default is 'application-infrastructure/buildspec-postdeploy.yml', and leaving blank will use the SAM default buildspec-postdeploy.yml in the root of the repository.
+
 ### Promotion (Send to Next Stage)
 
 Additive, default-off parameters that hand a validated build off to the next stage (same or cross account/region) via the receiving account's S3 promotions area.
@@ -334,6 +391,7 @@ Parameters for external resources and notifications.
 - [AlarmNotificationEmail](#alarmnotificationemail)
 - [CloudFormationSvcRoleIncludeManagedPolicyArns](#cloudformationsvcr oleincludemanagedpolicyarns)
 - [CodeBuildSvcRoleIncludeManagedPolicyArns](#codebuildsvcr oleincludemanagedpolicyarns)
+- [PostDeploySvcRoleIncludeManagedPolicyArns](#postdeploysvcroleincludemanagedpolicyarns)
 
 #### ParameterStoreHierarchy
 
@@ -386,6 +444,19 @@ Additional managed policies for CodeBuild service role.
 | Constraint Description | Must be an empty string or comma delimited valid IAM Policy ARNs |
 
 List of IAM Managed Policy ARNs to add to the CodeBuild Service Role.
+
+#### PostDeploySvcRoleIncludeManagedPolicyArns
+
+Additional managed policies for PostDeploy service role.
+
+| Attribute | Setting |
+|-----------|---------|
+| Type | CommaDelimitedList |
+| Default | "" (empty) |
+| Allowed Pattern | `^$\|^arn:aws:iam::\\d{12}:policy\\/[a-zA-Z0-9_\\-]+(?:\\/[a-zA-Z0-9_\\-]+)*$` |
+| Constraint Description | Must be an empty string or comma delimited valid IAM Policy ARNs in the format: arn:aws:iam::{account_id}:policy/{policy_name} |
+
+List of IAM Managed Policy ARNs to add to the Post Deploy Stage Service Role. Use when external resources provide policies to interact with them.
 
 ### Code Repository
 
@@ -444,10 +515,13 @@ This template creates the following resources:
 - [SourceEventServiceRole](#sourceeventservicerole) - AWS::IAM::Role (Conditional: IsNotDevelopment)
 - [CodePipelineServiceRole](#codepipelineservicerole) - AWS::IAM::Role (Conditional: IsNotDevelopment)
 - [CodeBuildServiceRole](#codebuildservicerole) - AWS::IAM::Role (Conditional: IsNotDevelopment)
+- [PostDeployServiceRole](#postdeployservicerole) - AWS::IAM::Role (Conditional: IsPostDeployEnabledAndNotDev)
 - [CodeDeployServiceRole](#codedeployservicerole) - AWS::IAM::Role
 - [CloudFormationSvcRole](#cloudformationsvcr ole) - AWS::IAM::Role
 - [CodeBuildProject](#codebuildproject) - AWS::CodeBuild::Project (Conditional: IsNotDevelopment)
 - [CodeBuildLogGroup](#codebuildloggroup) - AWS::Logs::LogGroup (Conditional: IsNotDevelopment)
+- [PostDeployProject](#postdeployproject) - AWS::CodeBuild::Project (Conditional: IsPostDeployEnabledAndNotDev)
+- [PostDeployLogGroup](#postdeployloggroup) - AWS::Logs::LogGroup (Conditional: IsPostDeployEnabledAndNotDev)
 - [PromoteServiceRole](#promoteservicerole) - AWS::IAM::Role (Conditional: IsPromoteEnabledAndNotDev)
 - [PromoteProject](#promoteproject) - AWS::CodeBuild::Project (Conditional: IsPromoteEnabledAndNotDev)
 - [PromoteLogGroup](#promoteloggroup) - AWS::Logs::LogGroup (Conditional: IsPromoteEnabledAndNotDev)
@@ -496,12 +570,36 @@ Condition: IsNotDevelopment
 Service role for CodeBuild to access resources during the build phase.
 
 **Key Permissions:**
-- **Logs**: Full access to CodeBuild log group
+- **Logs**: Full access to its CodeBuild log group and that group's log streams (granted by two statements, one on the log group ARN and one on the log stream ARN)
 - **Artifacts**: Read/write access to S3 artifacts bucket
 - **SSM**: Read/write access to Parameter Store hierarchy
 - **S3 Assets**: Copy assets to S3 buckets by path, application tag, or deployment tag
 - **Static Host**: Access to S3StaticHostBucket if specified
 - **Remote Buildspec**: Access to S3-hosted buildspec file if specified
+
+### PostDeployServiceRole
+
+Type: AWS::IAM::Role  
+Condition: IsPostDeployEnabledAndNotDev
+
+Service role for PostDeploy CodeBuild project. Only created when PostDeployStageEnabled="true". Provides similar permissions to CodeBuildServiceRole for consistent execution environment.
+
+**Key Permissions:**
+- **Logs**: Full access to its CodeBuild log group and that group's log streams (granted by two statements, one on the log group ARN and one on the log stream ARN)
+- **Artifacts**: Read/write access to S3 artifacts bucket
+- **SSM**: Read/write access to Parameter Store hierarchy
+- **S3 Assets**: Same access patterns as CodeBuildServiceRole
+- **Static Host**: Access to PostDeployS3StaticHostBucket if specified
+- **Remote Buildspec**: Access to S3-hosted buildspec-postdeploy file if specified
+- **Stack Read**: Read-only access (`cloudformation:Describe*`, `Get*`, `List*`) to this deployment's application stack (`${Prefix}-${ProjectId}-${StageId}-application`)
+- **API Gateway Read**: Read-only access (`apigateway:Get*`, `List*`) to REST APIs, stages, and deployments tagged `atlantis:ApplicationDeploymentId = ${Prefix}-${ProjectId}-${StageId}`, for exports such as OpenAPI specifications
+- **Managed Policies**: Any ARNs passed in PostDeploySvcRoleIncludeManagedPolicyArns. Access to the resources the application creates must come from one of these.
+
+**Use Cases:**
+- Integration tests against deployed application
+- Configuration validation and health checks
+- Exporting configurations (e.g., OpenAPI specs from API Gateway)
+- Post-deployment data migration or setup tasks
 
 ### CodeDeployServiceRole
 
@@ -531,7 +629,7 @@ Service role for CloudFormation to create and manage application infrastructure 
 - **S3**: Full CRUD for deployment-specific buckets
 - **Lambda**: Full CRUD for functions, layers, and event source mappings
 - **DynamoDB**: Full CRUD for tables
-- **CloudWatch**: Limited CRUD for dashboards, alarms, and log groups
+- **CloudWatch**: Limited CRUD for dashboards, alarms, and log groups, plus `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type)
 - **SSM**: Read-only access to Parameter Store
 - **Secrets Manager**: Create, update, delete, and tag secrets named for this deployment (no read of secret values)
 - **Lambda Layers**: Access to AWS-provided Lambda Insights and Parameters/Secrets extensions
@@ -566,6 +664,40 @@ Condition: IsNotDevelopment
 
 CloudWatch log group for CodeBuild project logs with 90-day retention policy.
 
+### PostDeployProject
+
+Type: AWS::CodeBuild::Project  
+Condition: IsPostDeployEnabledAndNotDev
+
+CodeBuild project for post-deployment tasks. Only created when PostDeployStageEnabled="true".
+
+**Key Properties:**
+- **Compute**: Same as CodeBuildProject (BUILD_GENERAL1_SMALL)
+- **Image**: Same as CodeBuildProject for consistency
+- **Caching**: Local custom cache
+- **Artifacts**: Packaged as ZIP from CodePipeline
+- **Environment Variables**: Same as CodeBuildProject, plus POST_DEPLOY_S3_STATIC_HOST_BUCKET
+- **Buildspec**: Supports local or S3-hosted buildspec-postdeploy files
+
+**Use Cases:**
+- Running integration tests against deployed endpoints
+- Validating deployed resources meet requirements
+- Exporting API documentation from deployed API Gateway
+- Post-deployment configuration tasks
+
+### PostDeployLogGroup
+
+Type: AWS::Logs::LogGroup  
+Condition: IsPostDeployEnabledAndNotDev
+
+CloudWatch log group for PostDeploy CodeBuild project logs. Only created when PostDeployStageEnabled="true".
+
+**Key Properties:**
+- Log group name: `/aws/codebuild/${Prefix}-${ProjectId}-${StageId}-PostDeploy`
+- Retention: 90 days (matches Build stage)
+- Deletion policy: Delete
+- Update/replace policy: Retain
+
 ### PromoteServiceRole
 
 Type: AWS::IAM::Role  
@@ -574,7 +706,7 @@ Condition: IsPromoteEnabledAndNotDev
 Sourced from the `promote-service-role.yml` module via `AWS::Include`. This is the **sole** cross-account writer for promotion — the `CodeBuildServiceRole` is never granted cross-account promotion write permissions. Only created when `PromoteTargetStageId` is non-empty (promotion enabled) and `DeployEnvironment` is not `DEV`.
 
 **Key Permissions:**
-- **Logs**: Full access to its own CloudWatch log group (`PromoteLogGroup`)
+- **Logs**: Full access to its CodeBuild log group (`PromoteLogGroup`) and that group's log streams (granted by two statements, one on the log group ARN and one on the log stream ARN)
 - **Read local SourceArtifact**: Read access to the local `S3ArtifactsBucket` (to read the pipeline's SourceArtifact)
 - **Write promotion to target**: `s3:PutObject`, `s3:GetObject`, `s3:GetObjectVersion` scoped to `arn:aws:s3:::<resolved PromoteTargetBucket>/promotions/*` only (plus `s3:PutObjectAcl` when the target bucket ownership is not enforced)
 
@@ -610,18 +742,26 @@ Condition: IsNotDevelopment
 
 The main CodePipeline that orchestrates the entire CI/CD workflow.
 
-**Pipeline Structure:**
+**Pipeline Structure (PostDeploy Disabled):**
 1. **Source Stage**: Retrieves code from GitHub repository via CodeConnections
 2. **Build Stage**: Executes CodeBuild project to build and package
 3. **Deploy Stage**: 
    - GenerateChangeSet: Creates CloudFormation changeset
    - ExecuteChangeSet: Executes the changeset to deploy infrastructure
 
+**Pipeline Structure (PostDeploy Enabled):**
+1. **Source Stage**: Retrieves code from GitHub repository via CodeConnections
+2. **Build Stage**: Executes CodeBuild project to build and package
+3. **Deploy Stage**: 
+   - GenerateChangeSet: Creates CloudFormation changeset
+   - ExecuteChangeSet: Executes the changeset to deploy infrastructure
+4. **PostDeploy Stage**: Executes PostDeploy CodeBuild project (action named `PackageExport`)
+
 **Pipeline Structure (Promotion Enabled):**
 
-When `PromoteTargetStageId` is non-empty, the pipeline gains one or two additional stages appended after Deploy:
-4. **ApproveToPromote Stage** (only when `PromoteApprovalRequired="true"`, the default): A manual approval action named `ApproveToPromote` that publishes to `PipelineNotificationTopic` and must be approved before the Promote stage runs.
-5. **Promote Stage**: Runs the `PromoteProject` CodeBuild project (action named `Promote`), which reuses the Source stage's `SourceArtifact` (no re-clone) to write `source.zip` and `promote.json` to the receiving account's S3 promotions area.
+When `PromoteTargetStageId` is non-empty, the pipeline gains one or two additional stages appended after Deploy/PostDeploy:
+5. **ApproveToPromote Stage** (only when `PromoteApprovalRequired="true"`, the default): A manual approval action named `ApproveToPromote` that publishes to `PipelineNotificationTopic` and must be approved before the Promote stage runs.
+6. **Promote Stage**: Runs the `PromoteProject` CodeBuild project (action named `Promote`), which reuses the Source stage's `SourceArtifact` (no re-clone) to write `source.zip` and `promote.json` to the receiving account's S3 promotions area.
 
 With all promotion parameters left at their defaults (`PromoteTargetStageId=""`), neither stage is added and the pipeline is structurally identical to the pre-promotion pipeline.
 
@@ -630,6 +770,7 @@ With all promotion parameters left at their defaults (`PromoteTargetStageId=""`)
 - Connection: Uses GitHubConnectionArn parameter
 - Artifact store: S3ArtifactsBucket
 - Service role: CodePipelineServiceRole
+- Artifacts: SourceArtifact, BuildArtifact, PostDeployArtifact (if enabled)
 
 > **Note:** The Source stage uses CodeStarSourceConnection provider (deprecated) instead of CodeConnections because the Pipeline Source Stage currently only works with CodeStar. AWS recommends using CodeConnections for new connections, but the pipeline configuration must use the deprecated provider name.
 
@@ -704,6 +845,12 @@ The template uses several conditions to control resource creation:
 - **UseDefaultBuildSpecLocation**: True when BuildSpec is empty
 - **HasManagedPoliciesForCloudFormationSvcRole**: True when CloudFormationSvcRoleIncludeManagedPolicyArns is not empty
 - **HasManagedPoliciesForCodeBuildSvcRole**: True when CodeBuildSvcRoleIncludeManagedPolicyArns is not empty
+- **IsPostDeployEnabled**: True when PostDeployStageEnabled is "true" - controls inclusion of the PostDeploy stage
+- **HasPostDeployS3StaticHostBucket**: True when PostDeployS3StaticHostBucket is not empty
+- **HasPostDeployBuildSpecS3Location**: True when PostDeployBuildSpec starts with "s3:" and PostDeploy is enabled
+- **UseDefaultPostDeployBuildSpecLocation**: True when PostDeployBuildSpec is empty
+- **HasManagedPoliciesForPostDeploySvcRole**: True when PostDeploySvcRoleIncludeManagedPolicyArns is not empty
+- **IsPostDeployEnabledAndNotDev**: True when both IsNotDevelopment and IsPostDeployEnabled are true — controls creation of PostDeployServiceRole, PostDeployProject, and PostDeployLogGroup
 - **IsPromoteEnabled**: True when PromoteTargetStageId is not empty
 - **IsPromoteApprovalRequired**: True when PromoteApprovalRequired is "true"
 - **IsPromoteEnabledAndApprovalRequired**: True when both IsPromoteEnabled and IsPromoteApprovalRequired are true — controls creation of the ApproveToPromote stage
@@ -742,6 +889,24 @@ Parameters:
   S3StaticHostBucket: "acme-webapp-static-content"
   AlarmNotificationEmail: "devops@example.com"
   Repository: "myorg/webapp"
+  RepositoryBranch: "main"
+  GitHubConnectionArn: "arn:aws:codeconnections:us-east-1:123456789012:connection/abc123-def456"
+```
+
+### With PostDeploy Stage for API Documentation Export
+
+```yaml
+Parameters:
+  Prefix: "acme"
+  ProjectId: "api-service"
+  StageId: "prod"
+  DeployEnvironment: "PROD"
+  S3ArtifactsBucket: "aws-sam-cli-managed-default-samclisourcebucket-abc123"
+  PostDeployStageEnabled: "true"
+  PostDeployS3StaticHostBucket: "acme-api-docs-bucket"
+  PostDeployBuildSpec: "application-infrastructure/buildspec-postdeploy.yml"
+  AlarmNotificationEmail: "devops@example.com"
+  Repository: "myorg/api-service"
   RepositoryBranch: "main"
   GitHubConnectionArn: "arn:aws:codeconnections:us-east-1:123456789012:connection/abc123-def456"
 ```
@@ -818,6 +983,23 @@ This promotes a validated `test`-stage build to the `beta` stage in account `222
 1. Review CloudFormation changeset for errors
 2. Check CloudFormationSvcRole has permissions for all resources
 3. Verify parameter overrides match template parameters
+
+### PostDeploy Stage Fails
+
+**Symptom:** PostDeploy stage fails with errors in CodeBuild logs.
+
+**Possible Causes:**
+- buildspec-postdeploy.yml syntax errors
+- Deployed resources not accessible
+- Insufficient IAM permissions
+- Integration tests failing
+
+**Solutions:**
+1. Review PostDeploy CodeBuild logs in CloudWatch
+2. Verify deployed resources are accessible and healthy
+3. Check PostDeployServiceRole has necessary permissions (add access to application resources through PostDeploySvcRoleIncludeManagedPolicyArns)
+4. Test integration tests locally if possible
+5. Verify POST_DEPLOY_S3_STATIC_HOST_BUCKET is correct
 
 ### Promote Stage Fails or Receiving Pipeline Doesn't Trigger
 

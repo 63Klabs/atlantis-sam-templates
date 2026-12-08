@@ -5,7 +5,7 @@ Description: "Serves Static Content (S3) and/or API Gateway via CloudFront with 
 # Atlantis for AWS SAM Deployments
 # Network Infrastructure Template
 # Author: Chad Kluck - 63klabs.net
-# Version: v0.2.0/2026-11-09
+# Version: v0.2.1/2026-12-08
 
 # Documentation, Issues/Feature Requests, Latest Updates, and Security Reports on GitHub:
 # https://github.com/63Klabs/atlantis-sam-templates/
@@ -351,7 +351,7 @@ Parameters:
       Do not use placeholder syntax like {StageId}. Examples - /static, /v1/content, 
       /app/public
     Default: ""
-    AllowedPattern: "^$|^\/$|^\/[a-zA-Z0-9\/_-]+[^\/]$"
+    AllowedPattern: "^$|^/$|^/[a-zA-Z0-9/_-]+[^/]$"
     ConstraintDescription: Must be empty (default), / (root), or a path starting with / 
       and not ending with /. Valid examples - /static, /v1/content, /app/public. 
       Do not use placeholders like {StageId}.
@@ -373,7 +373,7 @@ Parameters:
       for a custom path. Path must start with / and not end with / (except single /). 
       Do not use placeholder syntax like {StageId}. Examples - /api, /v2/services, /prod
     Default: ""
-    AllowedPattern: "^$|^\/$|^\/[a-zA-Z0-9\/_-]+[^\/]$"
+    AllowedPattern: "^$|^/$|^/[a-zA-Z0-9/_-]+[^/]$"
     ConstraintDescription: Must be empty (default), / (root), or a path starting with / 
       and not ending with /. Valid examples - /api, /v2/services, /prod. 
       Do not use placeholders like {StageId}.

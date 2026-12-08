@@ -1,0 +1,516 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `tests/test_cloudwatch_logs_arn_form_unit.py` with the design helpers: `iter_yaml_files`, `iter_identity_policy_documents`, `iter_statements` (including `Fn::If`/`!If` branches), `as_list`, `resource_strings` (with the `UNRESOLVED` sentinel), `normalize`, `STREAM_STAR`, `STREAM_NAMED`, and `STREAM_ACTIONS`. Use `tests.cfn_test_utils.load_template`. _(R6.1, design D1, D2)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764419239
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764432924
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764496455
+      }
+    ],
+    "1.2 Implement Rule A and `test_rule_a_all_templates`, parametrized by file. Fail on `NotAction` or `NotResource` in `logs:` statements, and fail on `UNRESOLVED` resources with `logs:` actions. Use `fnmatch` (case-insensitive) for action coverage. _(R6.2, design Test Design)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764419470
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764499786
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764540101
+      }
+    ],
+    "1.3 Implement Rule B, `test_rule_b_all_templates`, and `test_rule_b_allowlist_not_stale`. Match only the literal `logs:DescribeLogGroups`. The `RULE_B_ALLOWLIST` constant contains only `modules/pipeline-policies/codebuild-crud.yml`, with the reason text from the design. _(R6.3, design D2, D3)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764419718
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764542989
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764580405
+      }
+    ],
+    "1.4 Add the negative and positive in-memory cases: `test_rule_a_rejects_old_pattern`, `test_rule_a_accepts_fixed_pattern`, `test_rule_b_rejects_old_pattern`, and `test_rule_b_accepts_fixed_pattern`, with the cases listed in the design table. _(R6.6)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764419922
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764583399
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764632091
+      }
+    ],
+    "1.5 Add `test_existing_statements_unchanged`, using snapshot constants copied from the current files:": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764420105
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764634906
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764708437
+      }
+    ],
+    "1.6 Run the new file against the unmodified modules and confirm the expected findings:": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764420352
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764710850
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764741956
+      }
+    ],
+    "2.1 `templates/v2/modules/pipeline/codebuild-service-role.yml`: directly after `AllowCodeBuildToManageItsLogs`, add the comment block and the `AllowCodeBuildToManageItsLogGroup` statement from the design. It grants `logs:*` on `arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/${Prefix}-${ProjectId}-${StageId}-Build`. _(R1.1, R1.4, R1.5, R1.6)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764420553
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764745146
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764771267
+      }
+    ],
+    "2.2 `templates/v2/modules/pipeline/postdeploy-service-role.yml`: the same, with Sid `AllowPostDeployToManageItsLogGroup` and suffix `-PostDeploy`, after `AllowPostDeployToManageItsLogs`. _(R1.2, R1.4, R1.5, R1.6)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764420821
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764774354
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764797297
+      }
+    ],
+    "2.3 `templates/v2/modules/pipeline/promote-service-role.yml`: the same, with Sid `AllowPromoteToManageItsLogGroup` and suffix `-Promote`, after `AllowPromoteToManageItsLogs`. _(R1.3, R1.4, R1.5, R1.6)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764421006
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764800242
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764823875
+      }
+    ],
+    "2.4 Add `test_codebuild_type_log_group_statement`, parametrized over the three modules. It checks Sid, Effect, `Action == [\"logs:*\"]`, exact `Fn::Sub` resource, placement (index of the existing statement plus one), that the log group name equals the `LogGroupName` in `codebuild-log-group.yml`, `postdeploy-log-group.yml`, or `promote-log-group.yml`, and that the comment is directly above the Sid in the raw file. _(R6.4, R1.5, R1.6)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764421206
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764827762
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764873144
+      }
+    ],
+    "3.1 `templates/v2/modules/management-roles/storage-mgmt-role.yml`: directly after `LogGroupsListAll`, add the comment block and `LogGroupsDescribeAll` (`logs:DescribeLogGroups` only, `Resource: \"*\"`) in this module's style. _(R2.1, R2.2, R2.4)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764421396
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764876144
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764903925
+      }
+    ],
+    "3.2 `templates/v2/modules/pipeline/cloudformation-svc-role.yml`: directly after `LogGroupsListAll`, add the comment block and `LogGroupsDescribeAll` in this module's style. _(R2.1, R2.2, R2.4)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764421645
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764906804
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764935202
+      }
+    ],
+    "3.3 `templates/v2/modules/management-roles/pipeline-mgmt-role.yml`: directly after `ManageLogsByResourcePrefix`, add the comment block (including the Early Validation and #13 sentence) and `LogGroupsDescribeAll`. Add no `events:` action. _(R2.1, R2.3, R2.4, R2.5)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764421929
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764938437
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764969205
+      }
+    ],
+    "3.4 Add `test_describe_all_statement`, parametrized over the three modules. It checks exact Sid, Effect, `Action == [\"logs:DescribeLogGroups\"]`, `Resource == \"*\"`, exactly one `LogGroupsDescribeAll` per module, placement, and the comment. _(R6.4)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764422134
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764972382
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765009827
+      }
+    ],
+    "4.1 Add `test_inline_policy_size` for the CodeBuild, PostDeploy, Promote, storage management, and pipeline management roles. Use the existing `render` approach from `tests/test_pipeline_cfn_svc_role_secrets_unit.py` with worst-case `Prefix` (8), `ProjectId` (26), `StageId` (8), and `PrefixUpper` (8), and require each rendered policy to be under 10,240 characters. Reuse or import the existing `render` helper rather than copying it if it can be imported cleanly. _(R4.2, design \"Size\")_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764422354
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765013393
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765090603
+      }
+    ],
+    "4.2 Confirm the existing `TestInlinePolicySize` in `tests/test_pipeline_cfn_svc_role_secrets_unit.py` still passes for `cloudformation-svc-role.yml`, and note the new rendered size (expected about 9,570). _(R4.1)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764422595
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765093732
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765118932
+      }
+    ],
+    "5.1 Change only the `# Version:` line to the new version and the implementation date in:": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764422845
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765121545
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765142896
+      }
+    ],
+    "5.2 Update the version pins in `tests/test_pipeline_cfn_svc_role_secrets_unit.py` (`test_template_version_header`, four pipeline templates) and `tests/test_consuming_templates_artifacts_params_unit.py` (`EXPECTED_VERSIONS`, three templates). _(R5.3)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764423100
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765146002
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765176024
+      }
+    ],
+    "5.3 Add `test_consuming_template_versions` to the new test file, asserting the seven `# Version: vX.Y.Z/` prefixes. _(R5.1)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764423361
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765181144
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765215789
+      }
+    ],
+    "6.1 Run the new test file: all tests pass, and Rules A and B report no findings. _(R6.2, R6.3)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764423645
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765218376
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765241134
+      }
+    ],
+    "6.2 Run the full suite in `.venv` (`pytest tests/`), including the cfn-lint template validation, and confirm it passes with no new cfn-lint warnings. Confirm each new test runs in under 1 second, and that the suite still completes in about the same time as before (about 45 seconds today). _(R6.7, R6.8)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764423883
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765243915
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765339735
+      }
+    ],
+    "6.3 Review `git diff templates/` and confirm:": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764424158
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765342326
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765365232
+      }
+    ],
+    "7.1 Update the pipeline template READMEs (R7.1, design \"Template READMEs\"):": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764424412
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765368225
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765425991
+      }
+    ],
+    "7.2 Update the management role docs (R7.2):": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764424683
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765428698
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765465715
+      }
+    ],
+    "7.3 Create `docs/end-user/cloudwatch-logs-log-group-arn-change.md` with the nine sections in the design outline (R8.2 to R8.8):": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764424948
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765468596
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765542820
+      }
+    ],
+    "7.4 Link the advisory from `docs/end-user/README.md` under \"Standards and Guides\", using the link text in the design. _(R8.1)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764425210
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765545456
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765559015
+      }
+    ],
+    "7.5 `CHANGELOG.md`, under `## v0.0.48 (unreleased)` (R9.1 to R9.3):": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764425516
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765561909
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765594939
+      }
+    ],
+    "7.6 Verify that every changed doc keeps its existing blockquotes and custom sections, and that every link added in 7.1 to 7.5 resolves (relative paths and anchors). _(R7.3, R9.4)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764425716
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765597696
+      },
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796765670222
+      }
+    ],
+    "8.1 After the modules and templates are published, the maintainer picks a test account and updates one TEST pipeline stack and its prefix-based stack. Before executing, confirm that each change set shows only in-place `Modify` on IAM roles (`Replacement: False`) and nothing else. _(R10.1, R10.5)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764425956
+      }
+    ],
+    "8.2 Run a pipeline build and confirm it writes logs to `/aws/codebuild/<Prefix>-<ProjectId>-<StageId>-Build`. _(R10.2)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764426206
+      }
+    ],
+    "8.3 Run `aws iam simulate-principal-policy` and confirm `allowed` for:": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764426471
+      }
+    ],
+    "8.4 Create a `CREATE` change set for a pipeline stack with the pipeline management role. Confirm `CodeBuildLogGroup` no longer reports `NAME_CONFLICT_VALIDATION` `SKIPPED` because of `logs:DescribeLogGroups`, then delete the change set. _(R10.4, R10.5)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764426706
+      }
+    ],
+    "8.5 Run both inventory commands from the advisory in the test account. Confirm the updated roles are not listed and that any not-yet-updated roles are. Fix the advisory if a command does not work as written. _(R8.6, design D4)_": [
+      {
+        "executionId": "345cf3e3-3fa8-4e42-9038-19135b02e939",
+        "chatSessionId": "sess_8aae1b98-3e4b-42ec-b0fd-d11f4d58ce2e",
+        "timestamp": 1796764427016
+      }
+    ]
+  }
+}

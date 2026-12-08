@@ -265,3 +265,43 @@ Confirmed spin-offs: none. Q1 A keeps every item in this spec.
 ## 10. Open questions and recommendations
 
 No open questions.
+
+## 11. Release verification (task 11.1)
+
+**Date**: 2026-12-08. **Account**: `458901159113` (`--profile release`). **Region**: `us-east-2`. **Stack**: `xcme-zz-tlscheck-test` (temporary), deployed through the service role `XCME-CloudFormation-Service-Role-Network-Full-Mgmt`.
+
+**Templates**: v0.1.0 from commit `abbcb07` and v0.2.0 from commit `ca9923f` (identical to the working tree), both `templates/v2/network/template-network-route53-cloudfront-s3-apigw.yml`.
+
+**JSON conversion**: The raw YAML cannot be sent to CloudFormation (see the open items below), so each template was converted to compact JSON outside the repository with `cfnlint.decode.cfn_yaml.load` (cfn-lint 1.51.4 in `.venv`) and `json.dump(..., separators=(",", ":"))`. Short-form tags came out in long form (`Fn::Sub`, `Fn::If`, `Ref`, `{"Condition": ...}`, `Fn::GetAtt` as a list). Checks that passed on both files:
+
+- The JSON reloads and equals the decoded template. Top-level sections match the YAML, with the same key counts (v0.1.0: 33 parameters, 45 conditions, 11 resources, 11 outputs; v0.2.0: 36 parameters, 43 conditions, 1 rule, 11 resources, 11 outputs).
+- Every `AllowedPattern` (27 in v0.1.0, 28 in v0.2.0) equals an independent unescape of its YAML scalar and compiles. The two patterns with the YAML `\/` escape (`StaticOriginPath`, `ApiOriginPath`) decode from `^$|^\/$|^\/[a-zA-Z0-9\/_-]+[^\/]$` to `^$|^/$|^/[a-zA-Z0-9/_-]+[^/]$`, which matches the same strings.
+- Sizes are under the 51,200-byte inline limit: v0.1.0 40,135 bytes, v0.2.0 42,051 bytes.
+- `aws cloudformation validate-template` passed on both. Both report `CAPABILITY_AUTO_EXPAND` (the template has `Transform: AWS::Serverless-2016-10-31`).
+
+**Baseline**: v0.1.0 with a custom domain (`DomainForCloudFront=atlantis.63klabs.net`, `CustomSubdomainCloudFront=zz-tlscheck`, the us-east-1 ACM certificate `f6ede64b-a86d-41d1-9f30-c6e089884c50`), placeholder `ApiGatewayId=zzplaceholder1`, `CloudFrontLoggingVersion=none`, `DeployEnvironment=TEST`. It created `CloudFrontDistribution` (`E3H5X1KBTUAK3T`) and `Route53RecordForCloudFront` (`zz-tlscheck-test.atlantis.63klabs.net`). `get-distribution-config` reported `ViewerCertificate.MinimumProtocolVersion: TLSv1`, with `Comment` `xcme-zz-tlscheck-test`.
+
+**Change set 1** (v0.2.0, `ApiOriginProtection=false`, empty `ApiOriginSecretRevision`, `ViewerMinimumTlsVersion=TLSv1`, all other parameters `UsePreviousValue`):
+
+- `CloudFrontDistribution`: Modify, `Replacement: False`, scope `Properties`. Two details, both on `DistributionConfig` with `RequiresRecreation: Never`: `Static`/`ParameterReference`/`ViewerMinimumTlsVersion`, and `Dynamic`/`DirectModification`. With `--include-property-values`, both resolve to path `/Properties/DistributionConfig/ViewerCertificate/MinimumProtocolVersion`, `AttributeChangeType: Add`, `AfterValue: TLSv1`. `BeforeContext` and `AfterContext` differ only by that key. `Comment`, `Origins` (no `OriginCustomHeaders`), `FunctionAssociations` (`[]`), and `OriginRequestPolicyId` are identical.
+- `Route53RecordForCloudFront`: Modify, `Replacement: False`, detail `RecordSets`, `Dynamic`/`ResourceAttribute`/`CloudFrontDistribution.DomainName`. This follows from the distribution Modify (the record set uses `GetAtt CloudFrontDistribution.DomainName`, which does not change on an in-place update). `--include-property-values` lists no property change for it.
+- Result: Requirement 13.1's "no change" is not met literally. The protection feature itself (`OriginCustomHeaders`, `Comment`, `FunctionAssociations`) produced no change. The one change comes from v0.2.0 setting `MinimumProtocolVersion` explicitly where v0.1.0 left it unset. The value written (`TLSv1`) equals what the distribution already reports, so the effective configuration does not change.
+
+**Change set 2** (same, with the default `ViewerMinimumTlsVersion=TLSv1.2_2021`):
+
+- Same two resource changes and the same detail structure. The distribution property change is path `/Properties/DistributionConfig/ViewerCertificate/MinimumProtocolVersion`, `Add`, `AfterValue: TLSv1.2_2021`. `BeforeContext` and `AfterContext` differ only by that key. The record set shows the same dynamic `CloudFrontDistribution.DomainName` entry.
+- Result: the only property change is `MinimumProtocolVersion` on `CloudFrontDistribution`, as expected. The dependent Route 53 entry is a dynamic re-evaluation with no property change.
+
+**Cleanup** (confirmed 2026-12-08): both change sets deleted (`list-change-sets` empty); stack `xcme-zz-tlscheck-test` reached `DELETE_COMPLETE`; no `xcme-zz-*` stacks remain; no `zz-*` record in hosted zone `Z01343751B1G7D2A9W1OV`; no CloudFront distribution with a `zz-` comment; local `/tmp/tlscheck/` removed. No repository file other than this PLAN.md changed.
+
+### Open items from the release verification
+
+- **Raw YAML fails in CloudFormation**: `YAML not well-formed (line 347, column 27)` on v0.1.0. The double-quoted `AllowedPattern` values of `StaticOriginPath` and `ApiOriginPath` use the `\/` escape (v0.1.0 lines 347 and 369; v0.2.0 lines 354 and 376). PyYAML and cfn-lint accept it, but the CloudFormation YAML parser does not. Not fixed here. A likely fix is to write `/` without the backslash (or use single quotes), since the regex meaning is the same. Note that the template is normally deployed after `sam package` or `aws cloudformation package`, so check how those tools reserialize before deciding scope.
+- **v0.2.0 raw YAML exceeds the inline limit**: 52,847 bytes, over the 51,200-byte `--template-body` limit. Deployment must go through S3 (`--template-url`) or a packaged template. v0.1.0 raw is 50,810 bytes, 390 bytes under the limit.
+- **Requirement 13.1 wording**: With `ViewerMinimumTlsVersion=TLSv1` a custom-domain stack still gets a `CloudFrontDistribution` Modify that adds `MinimumProtocolVersion: TLSv1` (effective value unchanged). The requirement and the design's "Update behavior" table say "no change". Decide whether to accept this as equivalent or reword 13.1.
+
+**Resolution (2026-12-08)**: The user accepted the release verification result as meeting the requirement; R13.1 in requirements.md and the design's "Update behavior" table were reworded to match what CloudFormation reports. The design's "Release check (Requirement 13.1)" paragraph was reworded the same way.
+
+**Raw YAML escape (2026-12-08)**: Moved out of this spec. It is fixed as a v0.0.48 bugfix, because v0.2.0 is already released.
+
+**Task 11.2 known open item (2026-12-08)**: Closed by the user. The team already tested the release, and it is released and working, so the `SecretsManagerCRUDThisDeploymentOnly` statement on `xcme-Worker-cross-acct-test-CloudFormationSvcRole` needs no further action under this spec.

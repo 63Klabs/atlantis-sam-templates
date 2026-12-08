@@ -2,8 +2,8 @@
 
 Full-featured AWS CodePipeline for automated SAM deployments from AWS CodeCommit with optional PostDeploy stage.
 
-**Version:** v2.0.24  
-**Last Updated:** 2026-11-09  
+**Version:** v2.0.25  
+**Last Updated:** 2026-12-08  
 **Template:** [templates/v2/pipeline/template-pipeline.yml](../../../../templates/v2/pipeline/template-pipeline.yml)
 
 ## Overview
@@ -546,7 +546,7 @@ Condition: IsNotDevelopment
 Service role for CodeBuild to access resources during the build phase. This role has comprehensive permissions for building and packaging SAM applications.
 
 **Key Permissions:**
-- **Logs**: Full access to CodeBuild log group
+- **Logs**: Full access to its CodeBuild log group and that group's log streams (granted by two statements, one on the log group ARN and one on the log stream ARN)
 - **Artifacts**: Read/write access to S3 artifacts bucket
 - **SSM**: Read/write access to Parameter Store hierarchy
 - **S3 Assets**: Copy assets to S3 buckets by path, application tag, or deployment tag
@@ -568,7 +568,7 @@ Condition: IsPostDeployEnabledAndNotDev
 Service role for PostDeploy CodeBuild project. Only created when PostDeployStageEnabled="true". Provides similar permissions to CodeBuildServiceRole for consistent execution environment.
 
 **Key Permissions:**
-- **Logs**: Full access to PostDeploy log group
+- **Logs**: Full access to its CodeBuild log group and that group's log streams (granted by two statements, one on the log group ARN and one on the log stream ARN)
 - **Artifacts**: Read/write access to S3 artifacts bucket
 - **SSM**: Read/write access to Parameter Store hierarchy
 - **S3 Assets**: Same four access patterns as CodeBuildServiceRole
@@ -610,7 +610,7 @@ Service role for CloudFormation to create and manage application infrastructure 
 - **S3**: Full CRUD for deployment-specific buckets
 - **Lambda**: Full CRUD for functions, layers, and event source mappings
 - **DynamoDB**: Full CRUD for tables
-- **CloudWatch**: Limited CRUD for dashboards, alarms, and log groups
+- **CloudWatch**: Limited CRUD for dashboards, alarms, and log groups, plus `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type)
 - **SSM**: Read-only access to Parameter Store (application-specific and public AWS parameters)
 - **Secrets Manager**: Create, update, delete, and tag secrets named for this deployment (no read of secret values)
 - **Lambda Layers**: Access to AWS-provided Lambda Insights and Parameters/Secrets extensions
@@ -727,7 +727,7 @@ Condition: IsPromoteEnabledAndNotDev
 Sourced from the `promote-service-role.yml` module via `AWS::Include`. This is the **sole** cross-account writer for promotion — the `CodeBuildServiceRole` and `PostDeployServiceRole` are never granted cross-account promotion write permissions. Only created when `PromoteTargetStageId` is non-empty (promotion enabled) and `DeployEnvironment` is not `DEV`.
 
 **Key Permissions:**
-- **Logs**: Full access to its own CloudWatch log group (`PromoteLogGroup`)
+- **Logs**: Full access to its CodeBuild log group (`PromoteLogGroup`) and that group's log streams (granted by two statements, one on the log group ARN and one on the log stream ARN)
 - **Read local SourceArtifact**: Read access to the local `S3ArtifactsBucket` (to read the pipeline's SourceArtifact)
 - **Write promotion to target**: `s3:PutObject`, `s3:GetObject`, `s3:GetObjectVersion` scoped to `arn:aws:s3:::<resolved PromoteTargetBucket>/promotions/*` only (plus `s3:PutObjectAcl` when the target bucket ownership is not enforced)
 

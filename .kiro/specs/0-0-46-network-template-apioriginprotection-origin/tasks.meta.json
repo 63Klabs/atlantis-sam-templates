@@ -635,6 +635,16 @@
         "executionId": "b82b9925-2719-44b7-b1de-aa6f91f40edb",
         "chatSessionId": "sess_06318604-c0b6-4770-9ee9-c6eddf982b5f",
         "timestamp": 1794260791019
+      },
+      {
+        "executionId": "a93c8dd9-4217-4241-a52b-a7da842f701f",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796745658312
+      },
+      {
+        "executionId": "2eb6204c-046c-486e-b843-92486b301cb3",
+        "chatSessionId": "sess_9bd654ed-735f-4b97-8cb9-628d9b0441e6",
+        "timestamp": 1796756345532
       }
     ],
     "11.2 Confirm the test account holds no leftover verification artifacts: no `xcme-zz-*` stacks, distributions, APIs, or secrets, and no test statements on `XCME-CfnSvcRole-Network-CloudFront-Mgmt` or on `xcme-Worker-cross-acct-test-CloudFormationSvcRole`. **Known open item:** `CloudFormationRolePolicy` on that role still contained `SecretsManagerCRUDThisDeploymentOnly` when this list was written _(R13.2)_": [

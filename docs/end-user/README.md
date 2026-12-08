@@ -37,6 +37,7 @@ If additional sources exist and are configured for an organization's internal us
 ## Standards and Guides
 
 - [API Ingress Standard](./api-ingress-standard.md) - Putting an API Gateway behind the CloudFront distribution: client IP behavior, the origin secret, and rotation
+- [CloudWatch Logs Log Group ARN Change](./cloudwatch-logs-log-group-arn-change.md) - What changes on April 26, 2027, what Atlantis updates for you, and how to fix your application template
 
 ## Installing
 

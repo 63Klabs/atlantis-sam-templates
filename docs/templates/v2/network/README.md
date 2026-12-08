@@ -10,7 +10,7 @@ Network templates handle the routing and distribution layer of your serverless a
 
 ### [template-network-route53-cloudfront-s3-apigw](./template-network-route53-cloudfront-s3-apigw-README.md)
 
-**Version:** v0.2.0 | **Last Updated:** 2026-11-09
+**Version:** v0.2.1 | **Last Updated:** 2026-12-08
 
 Serves Static Content (S3) and/or API Gateway via CloudFront with custom domain (Route53). As of v0.2.0 the template can optionally protect the API origin with a secret header, and exposes the viewer minimum TLS version.
 

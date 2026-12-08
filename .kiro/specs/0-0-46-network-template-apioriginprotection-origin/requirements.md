@@ -235,7 +235,7 @@ Runtime checks were run on 2026-11-08 in account `458xxxxxxx`, region `us-east-2
 
 #### Acceptance Criteria
 
-13.1 BEFORE release, a change set of the new network template against the previous template, with `ApiOriginProtection="false"`, an empty rotation revision, and the same TLS value as the deployed distribution (`TLSv1`), SHALL show no change for the protection feature (check V6).
+13.1 BEFORE release, WHEN a change set of the new network template is created against a stack deployed from v0.1.0 with `ApiOriginProtection="false"`, an empty rotation revision, and `ViewerMinimumTlsVersion="TLSv1"`, THE change set SHALL show no change other than an in-place (`Replacement: False`) Modify of `CloudFrontDistribution` that, when a custom domain is used, adds `MinimumProtocolVersion` with the value the distribution already has (`TLSv1`), plus any dependent re-evaluation (such as `Route53RecordForCloudFront`) with no property change; WHEN the change set instead uses the default `ViewerMinimumTlsVersion`, THE only property change SHALL be `MinimumProtocolVersion` set to `TLSv1.2_2021` (check V6).
 
 13.2 THE temporary verification stacks and grants from the plan phase SHALL NOT remain in the account. The managed policy `XCME-CfnSvcRole-Network-CloudFront-Mgmt` and the role `xcme-Worker-cross-acct-test-CloudFormationSvcRole` SHALL contain no test statements.
 

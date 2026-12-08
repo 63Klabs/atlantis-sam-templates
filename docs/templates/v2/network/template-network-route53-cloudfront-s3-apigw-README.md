@@ -2,7 +2,7 @@
 
 Serves Static Content (S3) and/or API Gateway via CloudFront with custom domain (Route53) - Deployed using SAM
 
-**Version:** v0.2.0/2026-11-09  
+**Version:** v0.2.1/2026-12-08  
 **Template:** [templates/v2/network/template-network-route53-cloudfront-s3-apigw.yml](../../../../templates/v2/network/template-network-route53-cloudfront-s3-apigw.yml)
 
 ## Overview
@@ -280,7 +280,7 @@ Custom origin path for static S3 content. This parameter allows you to customize
 |-----------|---------|
 | Type | String |
 | Default | "" (empty - uses default path) |
-| Allowed Pattern | `^$\|^\/$\|^\/[a-zA-Z0-9\/_-]+[^\/]$` |
+| Allowed Pattern | `^$\|^/$\|^/[a-zA-Z0-9/_-]+[^/]$` |
 | Constraint Description | Must be empty (default), `/` (root), or a path starting with `/` and not ending with `/`. Valid examples: `/static`, `/v1/content`, `/app/public`. Do not use placeholders like `{StageId}`. |
 
 **Valid Path Formats:**
@@ -316,7 +316,7 @@ Custom origin path for API Gateway. This parameter allows you to customize the p
 |-----------|---------|
 | Type | String |
 | Default | "" (empty - uses default path) |
-| Allowed Pattern | `^$\|^\/$\|^\/[a-zA-Z0-9\/_-]+[^\/]$` |
+| Allowed Pattern | `^$\|^/$\|^/[a-zA-Z0-9/_-]+[^/]$` |
 | Constraint Description | Must be empty (default), `/` (root), or a path starting with `/` and not ending with `/`. Valid examples: `/api`, `/v2/services`, `/prod`. Do not use placeholders like `{StageId}`. |
 
 **Valid Path Formats:**
@@ -1618,6 +1618,11 @@ Non-production stages (StageId != "prod") automatically append the stage ID to s
 - Verify the `DeployEnvironment` parameter is set to `PROD` if you expect custom policies to be created
 
 ## Version History
+
+### v0.2.1 (2026-12-08)
+
+**Fixed**
+- The `StaticOriginPath` and `ApiOriginPath` `AllowedPattern` values no longer use the YAML 1.2 `\/` escape, which CloudFormation's own YAML parser rejects. They now use a plain `/`. Deployments through the Atlantis CLI and SAM CLI were not affected. The decoded pattern and the accepted values are unchanged. A unit test now rejects the escape in all `templates/v2` files.
 
 ### v0.2.0 (2026-11-09)
 

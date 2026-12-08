@@ -14,6 +14,27 @@ When deploying to other regions you may need to [self-host under certain deploym
 
 The Atlantis Templates Repository is free and open source. Templates and build/deploy scripts for both CodePipeline and GitHub Pipeline are available from the [Atlantis SAM Templates repository on GitHub](https://github.com/63Klabs/atlantis-sam-templates).
 
+## v0.0.48 (unreleased)
+
+### Fixed
+- **Network: template-network-route53-cloudfront-s3-apigw.yml v0.2.1** [Spec: 0-0-48-network-template-allowedpattern-yaml-escape](.kiro/specs/0-0-48-network-template-allowedpattern-yaml-escape/) - The `StaticOriginPath` and `ApiOriginPath` `AllowedPattern` values no longer use the YAML 1.2 `\/` escape, which CloudFormation's own YAML parser rejects (`YAML not well-formed (line 354, column 27)`). Both patterns now use a plain `/`. Deployments through the Atlantis CLI and SAM CLI were not affected. The decoded pattern (`^$|^/$|^/[a-zA-Z0-9/_-]+[^/]$`) and the accepted values are unchanged, and a unit test now rejects the `\/` escape in all `templates/v2` files. v0.2.1 ends development mode for this template, so later breaking changes require a new versioned file.
+- **CloudWatch Logs Log Group ARN Change** [Spec: 0-0-48-cloudwatch-logs-iam-action-changes-from-aws](.kiro/specs/0-0-48-cloudwatch-logs-iam-action-changes-from-aws/) addresses [#12](https://github.com/63Klabs/atlantis-sam-templates/issues/12) and the `logs:DescribeLogGroups` part of [#13](https://github.com/63Klabs/atlantis-sam-templates/issues/13) - AWS is changing how CloudWatch Logs authorizes log group actions, so actions that act on a log group (such as `logs:CreateLogGroup`) must be granted on the log group ARN instead of the log stream ARN, and `logs:DescribeLogGroups` must be granted on `*`. The pipeline and management roles now include statements in the new form, and every existing statement is kept, so no access is lost before or after AWS begins enforcing the change.
+  - Modules: codebuild-service-role.yml, postdeploy-service-role.yml, promote-service-role.yml - Added `Allow*ToManageItsLogGroup` (`logs:*` on the plain log group ARN); the existing log stream ARN statement is unchanged
+  - Modules: cloudformation-svc-role.yml, storage-mgmt-role.yml, pipeline-mgmt-role.yml - Added `LogGroupsDescribeAll` (`logs:DescribeLogGroups` on `*`; the action has no resource type)
+  - Pipeline: template-pipeline.yml v2.0.25, template-pipeline-github.yml v2.0.7, template-pipeline-s3-source.yml v2.0.2, template-pipeline-build-only.yml v2.0.8 - Version bumps for the module changes
+  - Account: prefix-based-infrastructure.yml v2.0.3 - Version bump for the management role changes
+  - Service Role: template-service-role-pipeline.yml v0.0.20, template-service-role-storage.yml v0.0.5 - Version bumps for the management role changes
+  - Documentation: [docs/end-user/cloudwatch-logs-log-group-arn-change.md](docs/end-user/cloudwatch-logs-log-group-arn-change.md) - New developer advisory explaining the change, how to find affected roles and application templates, and how to update application templates
+  - Documentation: template-pipeline-github-README.md - Added the missing PostDeploy stage documentation (parameters, resources, conditions, pipeline structure, example, troubleshooting)
+
+### Update-Time Notes
+- **CloudWatch Logs log group ARN change: redeploy before April 26, 2027** [Spec: 0-0-48-cloudwatch-logs-iam-action-changes-from-aws](.kiro/specs/0-0-48-cloudwatch-logs-iam-action-changes-from-aws/)
+  - Redeploy every pipeline stack before April 26, 2027. The new statements reach the CloudFormation, CodeBuild, PostDeploy, and Promote roles only when the pipeline stack is updated
+  - Redeploy each prefix-based stack (`prefix-based-infrastructure.yml`) before April 26, 2027. If you still use the deprecated `template-service-role-pipeline.yml` and `template-service-role-storage.yml` stacks, redeploy those instead
+  - If you host the templates and modules in your own S3 bucket, sync the updated modules to the bucket first. A redeploy from an unsynced bucket succeeds but keeps the old statements
+  - After the prefix-based stack is updated, CloudFormation Early Validation checks pipeline log groups and reports real name conflicts at change set creation
+  - Developers update their application templates by following the advisory [docs/end-user/cloudwatch-logs-log-group-arn-change.md](docs/end-user/cloudwatch-logs-log-group-arn-change.md)
+
 ## v0.0.47 (2026-11-12)
 
 ### Added

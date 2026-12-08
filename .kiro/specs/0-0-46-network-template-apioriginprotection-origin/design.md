@@ -218,7 +218,8 @@ Only version and date change: `# Version: v0.2.0/<YYYY-MM-DD of the change>` (st
 | `OriginCustomHeaders` | `ApiOriginProtection="false"` | `AWS::NoValue`, no change |
 | `Comment` | revision empty | identical value, no change |
 | `FunctionAssociations` | no origin-event ARN set | identical list, no change |
-| `MinimumProtocolVersion` | custom domain | `TLSv1` to `TLSv1.2_2021`, in-place update. Operators set `TLSv1` to avoid it. |
+| `MinimumProtocolVersion` | custom domain, `ViewerMinimumTlsVersion="TLSv1"` | In-place Modify of `CloudFrontDistribution` (`Replacement: False`) that adds `MinimumProtocolVersion: TLSv1`, the value the distribution already has, so the effective configuration does not change. `Route53RecordForCloudFront` shows a dependent re-evaluation of `CloudFrontDistribution.DomainName` with no property change. |
+| `MinimumProtocolVersion` | custom domain, default TLS value | Same Modify and dependent re-evaluation; the only property change adds `MinimumProtocolVersion: TLSv1.2_2021`, so the effective value changes from `TLSv1` to `TLSv1.2_2021`. Operators set `TLSv1` to avoid it. |
 | `Rules`, new parameters, removed conditions | any | no resource effect |
 
 Enabling protection or changing the revision is an in-place distribution update. Verified on 2026-11-08: the update completed in 49 seconds and the origin received the new value.
@@ -335,7 +336,7 @@ Update only the list that includes the origin parameters if a test depends on th
 
 ### Release check (Requirement 13.1)
 
-Not automatable in unit tests: create a change set of the new network template against a stack deployed from v0.1.0 with `ApiOriginProtection="false"`, an empty revision, and `ViewerMinimumTlsVersion="TLSv1"`. It must show no resource changes. A second change set with the default TLS value must show only the `Distribution` modification for `MinimumProtocolVersion`. Record the stack and result in the changelog PR notes.
+Not automatable in unit tests: create a change set of the new network template against a stack deployed from v0.1.0 with `ApiOriginProtection="false"`, an empty revision, and `ViewerMinimumTlsVersion="TLSv1"`. On a custom-domain stack it must show only an in-place (`Replacement: False`) Modify of `CloudFrontDistribution` that adds `MinimumProtocolVersion: TLSv1`, the value the distribution already has, plus a dependent re-evaluation of `Route53RecordForCloudFront` with no property change. A second change set with the default TLS value must show the same structure, with `MinimumProtocolVersion: TLSv1.2_2021` as the only property change. Record the stack and result in the changelog PR notes.
 
 ## Documentation Design
 
