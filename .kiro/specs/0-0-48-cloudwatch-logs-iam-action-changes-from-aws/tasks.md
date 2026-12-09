@@ -118,13 +118,13 @@ Notes for the implementer:
 
 ### 8. Release verification (maintainer, after publish)
 
-- [~] 8.1 After the modules and templates are published, the maintainer picks a test account and updates one TEST pipeline stack and its prefix-based stack. Before executing, confirm that each change set shows only in-place `Modify` on IAM roles (`Replacement: False`) and nothing else. _(R10.1, R10.5)_
-- [~] 8.2 Run a pipeline build and confirm it writes logs to `/aws/codebuild/<Prefix>-<ProjectId>-<StageId>-Build`. _(R10.2)_
-- [~] 8.3 Run `aws iam simulate-principal-policy` and confirm `allowed` for:
+- [x] 8.1 After the modules and templates are published, the maintainer picks a test account and updates one TEST pipeline stack and its prefix-based stack. Before executing, confirm that each change set shows only in-place `Modify` on IAM roles (`Replacement: False`) and nothing else. _(R10.1, R10.5)_
+- [x] 8.2 Run a pipeline build and confirm it writes logs to `/aws/codebuild/<Prefix>-<ProjectId>-<StageId>-Build`. _(R10.2)_
+- [x] 8.3 Run `aws iam simulate-principal-policy` and confirm `allowed` for:
   - the CodeBuild role, `logs:CreateLogGroup` on the plain log group ARN
   - the pipeline CloudFormation service role, `logs:DescribeLogGroups` on `*`
   - the pipeline management role, `logs:DescribeLogGroups` on `*`
 
   _(R10.3)_
-- [~] 8.4 Create a `CREATE` change set for a pipeline stack with the pipeline management role. Confirm `CodeBuildLogGroup` no longer reports `NAME_CONFLICT_VALIDATION` `SKIPPED` because of `logs:DescribeLogGroups`, then delete the change set. _(R10.4, R10.5)_
-- [~] 8.5 Run both inventory commands from the advisory in the test account. Confirm the updated roles are not listed and that any not-yet-updated roles are. Fix the advisory if a command does not work as written. _(R8.6, design D4)_
+- [x] 8.4 Create a `CREATE` change set for a pipeline stack with the pipeline management role. Confirm `CodeBuildLogGroup` no longer reports `NAME_CONFLICT_VALIDATION` `SKIPPED` because of `logs:DescribeLogGroups`, then delete the change set. _(R10.4, R10.5)_
+- [x] 8.5 Run both inventory commands from the advisory in the test account. Confirm the updated roles are not listed and that any not-yet-updated roles are. Fix the advisory if a command does not work as written. _(R8.6, design D4)_

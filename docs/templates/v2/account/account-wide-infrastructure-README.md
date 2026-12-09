@@ -2,7 +2,7 @@
 
 Account-wide resources: ABAC-scoped managed policies, shared connections, optional S3 artifacts bucket, and optional shared S3 access log bucket — Assembled from reusable modules.
 
-**Version:** v2.1.0/2026-11-12  
+**Version:** v2.1.0/2026-12-08  
 **Template:** [templates/v2/account/account-wide-infrastructure.yml](../../../../templates/v2/account/account-wide-infrastructure.yml)
 
 ## Overview
@@ -152,7 +152,7 @@ Configuration for where module snippets are loaded from.
 
 #### OrgPrefix
 
-Organization-level prefix prepended to managed policy names for identification and grouping. For example, 'ACME' would produce policy names like 'ACME-ProjectPipeline-CodeBuildCrud'.
+Organization-level prefix prepended to managed policy names for identification and grouping. For example, 'ACME' would produce policy names like 'ACME-ManagedPolicyForPipeline-CodeBuildCrud'.
 
 | Attribute | Setting |
 |-----------|---------|
@@ -396,6 +396,18 @@ Type: AWS::IAM::ManagedPolicy (via AWS::Include)
 
 ABAC-scoped managed policy granting CodeBuild and CloudWatch Logs CRUD permissions. Scoped via the `atlantis:ApplicationDeploymentId` tag on the principal. Attach this policy to CloudFormation service roles that need to create and manage CodeBuild projects and their associated log groups.
 
+**Key Configuration:**
+- **Managed Policy Name:** `{OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud`
+- **Path:** The `RolePath` parameter
+- **Scope Tag Key:** `atlantis:ApplicationDeploymentId`
+- **Tag Value Format:** `<Prefix>-<ProjectId>-<StageId>`
+
+**Read by name (`Sid: CodeBuildReadOwnDeploymentByName`):** allows only `codebuild:BatchGetProjects` on `arn:aws:codebuild:{Region}:{AccountId}:project/${aws:PrincipalTag/atlantis:ApplicationDeploymentId}-*`, with no tag condition. CloudFormation calls `BatchGetProjects` to check whether a project name is already taken before it creates the project, and a project that does not exist yet has no tags, so the tag-matched statements cannot allow that call. `BatchGetProjects` is also still allowed on tagged projects through the tag-matched statement.
+
+> **Important:** The read-by-name statement works only when the CloudFormation service role carries the `atlantis:ApplicationDeploymentId` tag and the project name starts with that value (`<Prefix>-<ProjectId>-<StageId>-`). A role without the tag is granted nothing.
+>
+> Name matching is by leading characters. Deployments whose IDs share a leading part (for example `acme-orders-prod` and `acme-orders-prod-test`) can read each other's project definitions, including plaintext environment variables, through this statement. Avoid deployment IDs that extend another deployment's ID.
+
 **Module Source:** `templates/v2/modules/pipeline-policies/codebuild-crud.yml`
 
 ### CloudFormationCognitoPolicy
@@ -403,6 +415,12 @@ ABAC-scoped managed policy granting CodeBuild and CloudWatch Logs CRUD permissio
 Type: AWS::IAM::ManagedPolicy (via AWS::Include)
 
 ABAC-scoped managed policy granting Cognito User Pool CRUD permissions. Scoped via the `atlantis:ApplicationDeploymentId` tag on the principal. Attach this policy to CloudFormation service roles that need to manage Cognito User Pools.
+
+**Key Configuration:**
+- **Managed Policy Name:** `{OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud`
+- **Path:** The `RolePath` parameter
+- **Scope Tag Key:** `atlantis:ApplicationDeploymentId`
+- **Tag Value Format:** `<Prefix>-<ProjectId>-<StageId>`
 
 **Module Source:** `templates/v2/modules/pipeline-policies/cognito-crud.yml`
 
@@ -648,8 +666,10 @@ ARN of the CodeBuild CRUD managed policy. Pass this to pipeline templates via th
 
 | Attribute | Value |
 |-----------|-------|
-| Export Name | `{OrgPrefix}-ProjectPipeline-CodeBuildCrud-Arn` |
-| Example Value | `arn:aws:iam::123456789012:policy/ACME-ProjectPipeline-CodeBuildCrud` |
+| Export Name | `{OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud-Arn` |
+| Example Value | `arn:aws:iam::123456789012:policy/ACME-ManagedPolicyForPipeline-CodeBuildCrud` |
+
+> **Note:** The ARN has the form `arn:aws:iam::{AccountId}:policy{RolePath}{PolicyName}`. With the default `RolePath` of `/` it is `policy/ACME-...`; with `/service-roles/` it is `policy/service-roles/ACME-...`. Copy the value from the output or export instead of building it by hand.
 
 ### CodeBuildCrudPolicyName
 
@@ -657,7 +677,8 @@ Name of the CodeBuild CRUD managed policy.
 
 | Attribute | Value |
 |-----------|-------|
-| Example Value | `ACME-ProjectPipeline-CodeBuildCrud` |
+| Export | None (not exported) |
+| Example Value | `ACME-ManagedPolicyForPipeline-CodeBuildCrud` |
 
 ### CognitoCrudPolicyArn
 
@@ -665,8 +686,10 @@ ARN of the Cognito CRUD managed policy. Pass this to pipeline templates via the 
 
 | Attribute | Value |
 |-----------|-------|
-| Export Name | `{OrgPrefix}-ProjectPipeline-CognitoCrud-Arn` |
-| Example Value | `arn:aws:iam::123456789012:policy/ACME-ProjectPipeline-CognitoCrud` |
+| Export Name | `{OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud-Arn` |
+| Example Value | `arn:aws:iam::123456789012:policy/ACME-ManagedPolicyForPipeline-CognitoCrud` |
+
+> **Note:** The ARN has the form `arn:aws:iam::{AccountId}:policy{RolePath}{PolicyName}`. With the default `RolePath` of `/` it is `policy/ACME-...`; with `/service-roles/` it is `policy/service-roles/ACME-...`. Copy the value from the output or export instead of building it by hand.
 
 ### CognitoCrudPolicyName
 
@@ -674,7 +697,8 @@ Name of the Cognito CRUD managed policy.
 
 | Attribute | Value |
 |-----------|-------|
-| Example Value | `ACME-ProjectPipeline-CognitoCrud` |
+| Export | None (not exported) |
+| Example Value | `ACME-ManagedPolicyForPipeline-CognitoCrud` |
 
 ### SecretsReadDeploymentPolicyArn
 
@@ -682,7 +706,7 @@ ARN of the deployment-level Secrets Manager read managed policy (`atlantis:Appli
 
 | Attribute | Value |
 |-----------|-------|
-| Export Name | `{OrgPrefix}-ProjectPipeline-SecretsReadDeployment-Arn` |
+| Export Name | `{OrgPrefix}-ManagedPolicyForPipeline-SecretsReadDeployment-Arn` |
 | Example Value | `arn:aws:iam::123456789012:policy/ACME-ManagedPolicyForPipeline-SecretsReadDeployment` |
 
 > **Note:** When `RolePath` is not `/`, the path appears in the ARN (for example `arn:aws:iam::123456789012:policy/service-roles/ACME-ManagedPolicyForPipeline-SecretsReadDeployment`). Copy the value from the output or export instead of building it by hand.
@@ -696,7 +720,7 @@ Name of the deployment-level Secrets Manager read managed policy.
 | Export | None (not exported) |
 | Example Value | `ACME-ManagedPolicyForPipeline-SecretsReadDeployment` |
 
-> **Note:** Unlike the existing `CodeBuildCrudPolicyName` and `CognitoCrudPolicyName` outputs, which report a `ProjectPipeline-` value, the three `SecretsRead*PolicyName` outputs report the real managed policy name (`ManagedPolicyForPipeline-`).
+> **Note:** From v0.0.48, all five `*PolicyName` outputs report the real managed policy name (`{OrgPrefix}-ManagedPolicyForPipeline-<Policy>`). Earlier versions reported `{OrgPrefix}-ProjectPipeline-CodeBuildCrud` and `{OrgPrefix}-ProjectPipeline-CognitoCrud` for the CodeBuild and Cognito policies, which did not name a real policy. See [Migration from v0.0.47 names](#migration-from-v0047-names).
 
 ### SecretsReadApplicationPolicyArn
 
@@ -704,7 +728,7 @@ ARN of the application-level Secrets Manager read managed policy (`atlantis:Appl
 
 | Attribute | Value |
 |-----------|-------|
-| Export Name | `{OrgPrefix}-ProjectPipeline-SecretsReadApplication-Arn` |
+| Export Name | `{OrgPrefix}-ManagedPolicyForPipeline-SecretsReadApplication-Arn` |
 | Example Value | `arn:aws:iam::123456789012:policy/ACME-ManagedPolicyForPipeline-SecretsReadApplication` |
 
 ### SecretsReadApplicationPolicyName
@@ -722,7 +746,7 @@ ARN of the prefix-level Secrets Manager read managed policy (`atlantis:Prefix` t
 
 | Attribute | Value |
 |-----------|-------|
-| Export Name | `{OrgPrefix}-ProjectPipeline-SecretsReadPrefix-Arn` |
+| Export Name | `{OrgPrefix}-ManagedPolicyForPipeline-SecretsReadPrefix-Arn` |
 | Example Value | `arn:aws:iam::123456789012:policy/ACME-ManagedPolicyForPipeline-SecretsReadPrefix` |
 
 ### SecretsReadPrefixPolicyName
@@ -905,6 +929,30 @@ IAM Policies console link for quick access to view created policies.
 |-----------|-------|
 | Example Value | `https://console.aws.amazon.com/iam/home#/policies` |
 
+## Migration from v0.0.47 names
+
+v0.0.48 renamed the policy ARN exports and corrected two policy name outputs. The managed policies themselves were not renamed, and their ARNs did not change.
+
+| Output | v0.0.47 and earlier | v0.0.48 and later |
+|--------|---------------------|-------------------|
+| `CodeBuildCrudPolicyArn` (export) | `{OrgPrefix}-ProjectPipeline-CodeBuildCrud-Arn` | `{OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud-Arn` |
+| `CognitoCrudPolicyArn` (export) | `{OrgPrefix}-ProjectPipeline-CognitoCrud-Arn` | `{OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud-Arn` |
+| `SecretsReadDeploymentPolicyArn` (export) | `{OrgPrefix}-ProjectPipeline-SecretsReadDeployment-Arn` | `{OrgPrefix}-ManagedPolicyForPipeline-SecretsReadDeployment-Arn` |
+| `SecretsReadApplicationPolicyArn` (export) | `{OrgPrefix}-ProjectPipeline-SecretsReadApplication-Arn` | `{OrgPrefix}-ManagedPolicyForPipeline-SecretsReadApplication-Arn` |
+| `SecretsReadPrefixPolicyArn` (export) | `{OrgPrefix}-ProjectPipeline-SecretsReadPrefix-Arn` | `{OrgPrefix}-ManagedPolicyForPipeline-SecretsReadPrefix-Arn` |
+| `CodeBuildCrudPolicyName` (value) | `{OrgPrefix}-ProjectPipeline-CodeBuildCrud` | `{OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud` |
+| `CognitoCrudPolicyName` (value) | `{OrgPrefix}-ProjectPipeline-CognitoCrud` | `{OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud` |
+
+> **Important:** CloudFormation cannot remove an export that another stack imports. Before updating the account-wide stack, check each old export name for importers:
+>
+> ```bash
+> aws cloudformation list-imports --export-name ACME-ProjectPipeline-CodeBuildCrud-Arn
+> ```
+>
+> Repeat for the other four old names. A stack that is listed must switch to the new name (or to the policy ARN itself) before the account-wide stack is updated, otherwise the update fails and rolls back. Update any script that looks up an old export name or reads the old `*PolicyName` value.
+
+No template in this repository imports these exports, so pipeline stacks are not affected.
+
 ## Secrets Manager Read Policies
 
 Pipeline stage roles (the CloudFormation, CodeBuild, and PostDeploy service roles created by the pipeline templates) sometimes need to read Secrets Manager secrets, for example to resolve `{{resolve:secretsmanager:...}}` dynamic references during a deployment or to fetch a token during a build or post-deployment step. This template provides three account-wide, read-only managed policies for that purpose: `SecretsReadDeploymentPolicy`, `SecretsReadApplicationPolicy`, and `SecretsReadPrefixPolicy`.
@@ -968,7 +1016,7 @@ Look up the ARN from the export:
 
 ```bash
 aws cloudformation list-exports \
-  --query "Exports[?Name=='ACME-ProjectPipeline-SecretsReadDeployment-Arn'].Value" \
+  --query "Exports[?Name=='ACME-ManagedPolicyForPipeline-SecretsReadDeployment-Arn'].Value" \
   --output text
 ```
 

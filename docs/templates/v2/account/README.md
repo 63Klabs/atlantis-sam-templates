@@ -60,6 +60,13 @@ Combined prefix-based CloudFormation service roles and managed policies for pipe
 
 Deploy ABAC-scoped managed policies that can be attached to CloudFormation service roles across all projects. This provides consistent permissions for CodeBuild and Cognito operations without duplicating policies per project.
 
+| Policy | Policy name | Tag that must match |
+|--------|-------------|---------------------|
+| CodeBuild CRUD | `${OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud` | `atlantis:ApplicationDeploymentId` (`<Prefix>-<ProjectId>-<StageId>`); `BatchGetProjects` is also allowed on projects named `<Prefix>-<ProjectId>-<StageId>-*` |
+| Cognito CRUD | `${OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud` | `atlantis:ApplicationDeploymentId` (`<Prefix>-<ProjectId>-<StageId>`) |
+
+Policy ARNs are exported as `${OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud-Arn` and `${OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud-Arn` and are passed to the `CloudFormationSvcRoleIncludeManagedPolicyArns` pipeline parameter.
+
 ### Secrets Read Managed Policies
 
 The account-wide template creates three managed policies that let a pipeline role read Secrets Manager secrets without naming each secret. They differ only in how broad the match is:
@@ -72,7 +79,7 @@ The account-wide template creates three managed policies that let a pipeline rol
 
 Each policy is read-only: it allows `secretsmanager:GetSecretValue` and `secretsmanager:DescribeSecret` only. Access is granted when the tag on the secret equals the same tag on the calling role (attribute-based access control). The policies fail closed: a role or secret without the tag gets no access.
 
-Policy ARNs are exported as `${OrgPrefix}-ProjectPipeline-SecretsRead<Level>-Arn` and can be passed to the `CloudFormationSvcRoleIncludeManagedPolicyArns`, `CodeBuildSvcRoleIncludeManagedPolicyArns`, or `PostDeploySvcRoleIncludeManagedPolicyArns` pipeline parameters. No pipeline template changes. For resources, outputs, and security considerations, see the [account-wide-infrastructure template README](./account-wide-infrastructure-README.md).
+Policy ARNs are exported as `${OrgPrefix}-ManagedPolicyForPipeline-SecretsRead<Level>-Arn` and can be passed to the `CloudFormationSvcRoleIncludeManagedPolicyArns`, `CodeBuildSvcRoleIncludeManagedPolicyArns`, or `PostDeploySvcRoleIncludeManagedPolicyArns` pipeline parameters. No pipeline template changes. For resources, outputs, and security considerations, see the [account-wide-infrastructure template README](./account-wide-infrastructure-README.md).
 
 ### GitHub Integration
 

@@ -4,7 +4,7 @@ Description: "Account-wide resources: ABAC-scoped managed policies and shared co
 # 63Klabs Atlantis DevOps Platform for AWS SAM Deployments
 # Account-Wide Infrastructure Template
 # Author: Chad Kluck - 63klabs.net
-# Version: v2.1.0/2026-11-12
+# Version: v2.1.0/2026-12-08
 
 # Documentation, Issues/Feature Requests, Latest Updates, and Security Reports on GitHub:
 # https://github.com/63klabs/atlantis-sam-templates/
@@ -156,7 +156,7 @@ Parameters:
 
   OrgPrefix:
     Type: String
-    Description: "Organization-level prefix prepended to managed policy names for identification and grouping. For example, 'ACME' would produce policy names like 'ACME-ProjectPipeline-CodeBuildCrud'."
+    Description: "Organization-level prefix prepended to managed policy names for identification and grouping. For example, 'ACME' would produce policy names like 'ACME-ManagedPolicyForPipeline-CodeBuildCrud'."
     AllowedPattern: "^[A-Z][A-Z0-9-]{0,18}[A-Z0-9]$"
     MinLength: 2
     MaxLength: 20
@@ -525,11 +525,11 @@ Outputs:
     Description: "ARN of the CodeBuild CRUD managed policy. Pass this to pipeline templates via the CloudFormationSvcRoleIncludeManagedPolicyArns parameter."
     Value: !Ref CloudFormationCodeBuildPolicy
     Export:
-      Name: !Sub "${OrgPrefix}-ProjectPipeline-CodeBuildCrud-Arn"
+      Name: !Sub "${OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud-Arn"
 
   CodeBuildCrudPolicyName:
     Description: "Name of the CodeBuild CRUD managed policy"
-    Value: !Sub "${OrgPrefix}-ProjectPipeline-CodeBuildCrud"
+    Value: !Sub "${OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud"
 
   # ---------------------------------------------------------------------------
   # Cognito CRUD Policy
@@ -538,11 +538,11 @@ Outputs:
     Description: "ARN of the Cognito CRUD managed policy. Pass this to pipeline templates via the CloudFormationSvcRoleIncludeManagedPolicyArns parameter."
     Value: !Ref CloudFormationCognitoPolicy
     Export:
-      Name: !Sub "${OrgPrefix}-ProjectPipeline-CognitoCrud-Arn"
+      Name: !Sub "${OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud-Arn"
 
   CognitoCrudPolicyName:
     Description: "Name of the Cognito CRUD managed policy"
-    Value: !Sub "${OrgPrefix}-ProjectPipeline-CognitoCrud"
+    Value: !Sub "${OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud"
 
   # ---------------------------------------------------------------------------
   # Secrets Manager Read Policies (ABAC-Scoped, read-only)
@@ -551,7 +551,7 @@ Outputs:
     Description: "ARN of the Secrets Manager read managed policy scoped to one deployment (atlantis:ApplicationDeploymentId tag match). Pass this to pipeline templates via the CloudFormationSvcRoleIncludeManagedPolicyArns, CodeBuildSvcRoleIncludeManagedPolicyArns, or PostDeploySvcRoleIncludeManagedPolicyArns parameters."
     Value: !Ref SecretsReadDeploymentPolicy
     Export:
-      Name: !Sub "${OrgPrefix}-ProjectPipeline-SecretsReadDeployment-Arn"
+      Name: !Sub "${OrgPrefix}-ManagedPolicyForPipeline-SecretsReadDeployment-Arn"
 
   SecretsReadDeploymentPolicyName:
     Description: "Name of the deployment-level Secrets Manager read managed policy"
@@ -561,7 +561,7 @@ Outputs:
     Description: "ARN of the Secrets Manager read managed policy scoped to one application across all stages (atlantis:Application tag match). Pass this to pipeline templates via the CloudFormationSvcRoleIncludeManagedPolicyArns, CodeBuildSvcRoleIncludeManagedPolicyArns, or PostDeploySvcRoleIncludeManagedPolicyArns parameters."
     Value: !Ref SecretsReadApplicationPolicy
     Export:
-      Name: !Sub "${OrgPrefix}-ProjectPipeline-SecretsReadApplication-Arn"
+      Name: !Sub "${OrgPrefix}-ManagedPolicyForPipeline-SecretsReadApplication-Arn"
 
   SecretsReadApplicationPolicyName:
     Description: "Name of the application-level Secrets Manager read managed policy"
@@ -571,7 +571,7 @@ Outputs:
     Description: "ARN of the Secrets Manager read managed policy scoped to all applications under one prefix (atlantis:Prefix tag match). Pass this to pipeline templates via the CloudFormationSvcRoleIncludeManagedPolicyArns, CodeBuildSvcRoleIncludeManagedPolicyArns, or PostDeploySvcRoleIncludeManagedPolicyArns parameters."
     Value: !Ref SecretsReadPrefixPolicy
     Export:
-      Name: !Sub "${OrgPrefix}-ProjectPipeline-SecretsReadPrefix-Arn"
+      Name: !Sub "${OrgPrefix}-ManagedPolicyForPipeline-SecretsReadPrefix-Arn"
 
   SecretsReadPrefixPolicyName:
     Description: "Name of the prefix-level Secrets Manager read managed policy"

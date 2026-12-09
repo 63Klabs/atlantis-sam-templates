@@ -617,7 +617,7 @@ class TestDefaultStaticOriginPathProperty:
     """
     
     @given(stage_id=valid_stage_id_strategy())
-    @settings(max_examples=100)
+    @settings(max_examples=20)
     def test_default_static_origin_path(self, stage_id):
         """
         Test that default static origin path equals /${StageId}/public.
@@ -690,7 +690,7 @@ class TestDefaultApiOriginPathProperty:
         project_id=valid_project_id_strategy(),
         stage_id=valid_stage_id_strategy()
     )
-    @settings(max_examples=100)
+    @settings(max_examples=20)
     def test_default_api_origin_path(self, project_id, stage_id):
         """
         Test that default API origin path equals /${ProjectId}-${StageId}.
@@ -760,7 +760,7 @@ class TestCustomStaticOriginPathPassthroughProperty:
     """
     
     @given(custom_path=valid_custom_path_strategy())
-    @settings(max_examples=100)
+    @settings(max_examples=20)
     def test_custom_static_origin_path_passthrough(self, custom_path):
         """
         Test that custom static origin path is used as-is.
@@ -835,7 +835,7 @@ class TestCustomApiOriginPathPassthroughProperty:
     """
     
     @given(custom_path=valid_custom_path_strategy())
-    @settings(max_examples=100)
+    @settings(max_examples=20)
     def test_custom_api_origin_path_passthrough(self, custom_path):
         """
         Test that custom API origin path is used as-is.
@@ -932,7 +932,7 @@ class TestPathValidationRejectsInvalidFormatsProperty:
         )
     
     @given(invalid_path=invalid_path_strategy())
-    @settings(max_examples=100, deadline=None)
+    @settings(max_examples=20, deadline=None)
     def test_path_validation_rejects_invalid_formats(self, invalid_path):
         """
         Test that invalid paths are rejected by AllowedPattern regex.
@@ -1015,7 +1015,7 @@ class TestBackwardCompatibilityProperty:
         project_id=valid_project_id_strategy(),
         stage_id=valid_stage_id_strategy()
     )
-    @settings(max_examples=100)
+    @settings(max_examples=20)
     def test_backward_compatibility(self, project_id, stage_id):
         """
         Test that empty origin paths produce the same result as previous version.

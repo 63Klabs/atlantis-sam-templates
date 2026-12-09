@@ -2,6 +2,11 @@
 # Parent template must define: OrgPrefix, RolePath
 # NOTE: AWS::Include does not support YAML shorthand tags (!Sub, !Ref, etc.)
 #       All intrinsic functions must use long-form syntax (Fn::Sub, Ref, etc.)
+#
+# Relies on the atlantis:ApplicationDeploymentId tag (<Prefix>-<ProjectId>-<StageId>)
+# being present on the calling CloudFormation service role, and on CodeBuild
+# project names starting with that value (<Prefix>-<ProjectId>-<StageId>-*).
+# A role without the tag is granted nothing by this policy.
 
 Type: AWS::IAM::ManagedPolicy
 Properties:
@@ -28,6 +33,28 @@ Properties:
         Condition:
           StringEquals:
             "aws:RequestTag/atlantis:ApplicationDeploymentId": "${aws:PrincipalTag/atlantis:ApplicationDeploymentId}"
+
+      # ------------------------------------------------------------------
+      # CodeBuild Project - Read by name
+      # When a stack adds a project, CloudFormation first checks whether a
+      # project with that name already exists by calling BatchGetProjects.
+      # The project does not exist yet, so it has no tags and the
+      # aws:ResourceTag condition below cannot match. This statement scopes
+      # the read by name instead: the project name must start with the
+      # caller's atlantis:ApplicationDeploymentId tag. A caller without the
+      # tag matches no resource (fail closed).
+      # Do not widen this to project/*: BatchGetProjects returns each
+      # project's plaintext environment variables.
+      # BatchGetProjects also stays in CodeBuildManageWithTagMatch on
+      # purpose, for tagged projects.
+      # ------------------------------------------------------------------
+
+      - Sid: CodeBuildReadOwnDeploymentByName
+        Effect: Allow
+        Action:
+          - codebuild:BatchGetProjects
+        Resource:
+          - Fn::Sub: "arn:aws:codebuild:${AWS::Region}:${AWS::AccountId}:project/${!aws:PrincipalTag/atlantis:ApplicationDeploymentId}-*"
 
       # ------------------------------------------------------------------
       # CodeBuild Project - Update, Delete, Read

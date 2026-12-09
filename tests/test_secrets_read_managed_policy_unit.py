@@ -279,12 +279,15 @@ from tests.cfn_test_utils import load_template
 MODULE_LOCATION_SUFFIX = "/templates/v2/modules/pipeline-policies/"
 RELEASE_DATE_V0_0_46 = datetime.date(2026, 11, 9)
 
-# Names that existed before this feature and must remain (Requirement 5.10, 8.8).
+# Names that existed before spec 0-0-47 and must remain (Requirement 5.10, 8.8).
+# The export names were deliberately renamed from -ProjectPipeline- to
+# -ManagedPolicyForPipeline- in v0.0.48
+# (spec 0-0-48-codebuild-crud-policy-batchgetprojects-tag, Requirement 3.1).
 EXISTING_RESOURCES = {"CloudFormationCodeBuildPolicy", "CloudFormationCognitoPolicy"}
 EXISTING_OUTPUTS = {
-    "CodeBuildCrudPolicyArn": "${OrgPrefix}-ProjectPipeline-CodeBuildCrud-Arn",
+    "CodeBuildCrudPolicyArn": "${OrgPrefix}-ManagedPolicyForPipeline-CodeBuildCrud-Arn",
     "CodeBuildCrudPolicyName": None,
-    "CognitoCrudPolicyArn": "${OrgPrefix}-ProjectPipeline-CognitoCrud-Arn",
+    "CognitoCrudPolicyArn": "${OrgPrefix}-ManagedPolicyForPipeline-CognitoCrud-Arn",
     "CognitoCrudPolicyName": None,
 }
 EXISTING_PARAMETERS = {"OrgPrefix", "RolePath"}
@@ -356,7 +359,7 @@ class TestTemplateOutputs:
         info = LEVELS[level]
         output = parent["Outputs"][info["logical_id"] + "Arn"]
         assert ref_value(output["Value"]) == info["logical_id"]
-        assert sub_value(output["Export"]["Name"]) == f"${{OrgPrefix}}-ProjectPipeline-{info['policy']}-Arn"
+        assert sub_value(output["Export"]["Name"]) == f"${{OrgPrefix}}-ManagedPolicyForPipeline-{info['policy']}-Arn"
         assert "SvcRoleIncludeManagedPolicyArns" in output["Description"]
 
     def test_name_output_matches_policy_name_and_has_no_export(self, level, parent):
@@ -386,7 +389,8 @@ class TestExistingContentPreserved:
     def test_existing_outputs_present(self, parent):
         assert set(EXISTING_OUTPUTS) <= set(parent["Outputs"])
 
-    def test_existing_export_names_unchanged(self, parent):
+    def test_existing_export_names(self, parent):
+        """Existing outputs keep their exports, under the v0.0.48 export names."""
         for name, export in EXISTING_OUTPUTS.items():
             if export is not None:
                 assert sub_value(parent["Outputs"][name]["Export"]["Name"]) == export
