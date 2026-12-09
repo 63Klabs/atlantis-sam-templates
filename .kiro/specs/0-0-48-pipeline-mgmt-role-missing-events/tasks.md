@@ -78,12 +78,12 @@ Implementation task list for [design.md](design.md), derived from [requirements.
 
 ### 7. Release verification (maintainer, after publish)
 
-- [~] 7.1 After publishing the modules and templates to a test bucket, create a change set for the test account's prefix-based stack. Confirm only `PrefixBasedCloudFormationPipelineMgmtServiceRole` and `PrefixBasedCloudFormationStorageMgmtServiceRole` appear, each `Modify` with `Replacement: False`, then execute it. _(R2.5, R7.1, design step 1)_
-- [~] 7.2 Run `simulate-principal-policy` for both roles and both read actions. Expect `allowed` on `rule/<prefix>-x` and `implicitDeny` on `rule/zzz-x`. _(R7.2, design step 2)_
-- [~] 7.3 Create a `CREATE` change set for a test pipeline stack with `--role-arn` set to the pipeline management role, and read the results with `describe-events --change-set-name`. Confirm no `AWS::Events::Rule` row is `SKIPPED` because of `events:ListTargetsByRule` or `events:ListTagsForResource`. _(R7.3, design step 3)_
-- [~] 7.4 Delete the change set from 7.3 and the empty `REVIEW_IN_PROGRESS` stack it left behind, after confirming the stack has no resources. _(R7.4, design step 4)_
-- [~] 7.5 Optional: search CloudTrail for `ListTargetsByRule` with `errorCode` `AccessDenied` from either management role. If denied deletes are confirmed, add one sentence to the changelog entry from 6.2. _(R6.4, R7.5, design step 5)_
-- [~] 7.6 Record all results in `task-notes.md`. The release does not proceed until 7.1 to 7.4 pass. _(R7.1 to R7.4)_
+- [x] 7.1 After publishing the modules and templates to a test bucket, create a change set for the test account's prefix-based stack. Confirm only `PrefixBasedCloudFormationPipelineMgmtServiceRole` and `PrefixBasedCloudFormationStorageMgmtServiceRole` appear, each `Modify` with `Replacement: False`, then execute it. _(R2.5, R7.1, design step 1)_
+- [x] 7.2 Run `simulate-principal-policy` for both roles and both read actions. Expect `allowed` on `rule/<prefix>-x` and `implicitDeny` on `rule/zzz-x`. _(R7.2, design step 2)_
+- [x] 7.3 Create a `CREATE` change set for a test pipeline stack with `--role-arn` set to the pipeline management role, and read the results with `describe-events --change-set-name`. Confirm no `AWS::Events::Rule` row is `SKIPPED` because of `events:ListTargetsByRule` or `events:ListTagsForResource`. _(R7.3, design step 3)_
+- [x] 7.4 Delete the change set from 7.3 and the empty `REVIEW_IN_PROGRESS` stack it left behind, after confirming the stack has no resources. _(R7.4, design step 4)_
+- [x] 7.5 Optional: search CloudTrail for `ListTargetsByRule` with `errorCode` `AccessDenied` from either management role. If denied deletes are confirmed, add one sentence to the changelog entry from 6.2. _(R6.4, R7.5, design step 5)_
+- [x] 7.6 Record all results in `task-notes.md`. The release does not proceed until 7.1 to 7.4 pass. _(R7.1 to R7.4)_
 
 ## Task Dependency Graph
 

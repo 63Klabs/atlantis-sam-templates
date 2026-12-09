@@ -14,7 +14,7 @@ When deploying to other regions you may need to [self-host under certain deploym
 
 The Atlantis Templates Repository is free and open source. Templates and build/deploy scripts for both CodePipeline and GitHub Pipeline are available from the [Atlantis SAM Templates repository on GitHub](https://github.com/63Klabs/atlantis-sam-templates).
 
-## v0.0.48 (unreleased)
+## v0.0.48 (2026-12-09)
 
 ### Fixed
 - **Network: template-network-route53-cloudfront-s3-apigw.yml v0.2.1** [Spec: 0-0-48-network-template-allowedpattern-yaml-escape](.kiro/specs/0-0-48-network-template-allowedpattern-yaml-escape/) - The `StaticOriginPath` and `ApiOriginPath` `AllowedPattern` values no longer use the YAML 1.2 `\/` escape, which CloudFormation's own YAML parser rejects (`YAML not well-formed (line 354, column 27)`). Both patterns now use a plain `/`. Deployments through the Atlantis CLI and SAM CLI were not affected. The decoded pattern (`^$|^/$|^/[a-zA-Z0-9/_-]+[^/]$`) and the accepted values are unchanged, and a unit test now rejects the `\/` escape in all `templates/v2` files. v0.2.1 ends development mode for this template, so later breaking changes require a new versioned file.

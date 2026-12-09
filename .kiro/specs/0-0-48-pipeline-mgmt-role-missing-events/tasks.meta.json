@@ -312,6 +312,16 @@
         "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
         "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
         "timestamp": 1796847392923
+      },
+      {
+        "executionId": "fbbb2d83-1c4b-4bfa-b37d-d88b6d8bed70",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796849559623
+      },
+      {
+        "executionId": "459e6f6b-7c11-431c-8a95-e829882d7f82",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796849947272
       }
     ],
     "7.2 Run `simulate-principal-policy` for both roles and both read actions. Expect `allowed` on `rule/<prefix>-x` and `implicitDeny` on `rule/zzz-x`. _(R7.2, design step 2)_": [
@@ -319,6 +329,16 @@
         "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
         "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
         "timestamp": 1796847393200
+      },
+      {
+        "executionId": "459e6f6b-7c11-431c-8a95-e829882d7f82",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796849948311
+      },
+      {
+        "executionId": "459e6f6b-7c11-431c-8a95-e829882d7f82",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850004744
       }
     ],
     "7.3 Create a `CREATE` change set for a test pipeline stack with `--role-arn` set to the pipeline management role, and read the results with `describe-events --change-set-name`. Confirm no `AWS::Events::Rule` row is `SKIPPED` because of `events:ListTargetsByRule` or `events:ListTagsForResource`. _(R7.3, design step 3)_": [
@@ -326,6 +346,16 @@
         "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
         "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
         "timestamp": 1796847393443
+      },
+      {
+        "executionId": "459e6f6b-7c11-431c-8a95-e829882d7f82",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850005716
+      },
+      {
+        "executionId": "459e6f6b-7c11-431c-8a95-e829882d7f82",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850290353
       }
     ],
     "7.4 Delete the change set from 7.3 and the empty `REVIEW_IN_PROGRESS` stack it left behind, after confirming the stack has no resources. _(R7.4, design step 4)_": [
@@ -333,6 +363,16 @@
         "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
         "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
         "timestamp": 1796847393643
+      },
+      {
+        "executionId": "459e6f6b-7c11-431c-8a95-e829882d7f82",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850291039
+      },
+      {
+        "executionId": "9b6e0c77-f267-42fa-aeed-1fddf5e190b2",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850642711
       }
     ],
     "7.5 Optional: search CloudTrail for `ListTargetsByRule` with `errorCode` `AccessDenied` from either management role. If denied deletes are confirmed, add one sentence to the changelog entry from 6.2. _(R6.4, R7.5, design step 5)_": [
@@ -340,6 +380,26 @@
         "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
         "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
         "timestamp": 1796847393912
+      },
+      {
+        "executionId": "9b6e0c77-f267-42fa-aeed-1fddf5e190b2",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850643661
+      },
+      {
+        "executionId": "9b6e0c77-f267-42fa-aeed-1fddf5e190b2",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850670613
+      },
+      {
+        "executionId": "e443198f-fcbd-461d-9a03-72ac89c9fb9e",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796851364852
+      },
+      {
+        "executionId": "e443198f-fcbd-461d-9a03-72ac89c9fb9e",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796851393601
       }
     ],
     "7.6 Record all results in `task-notes.md`. The release does not proceed until 7.1 to 7.4 pass. _(R7.1 to R7.4)_": [
@@ -347,6 +407,16 @@
         "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
         "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
         "timestamp": 1796847394234
+      },
+      {
+        "executionId": "9b6e0c77-f267-42fa-aeed-1fddf5e190b2",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850671241
+      },
+      {
+        "executionId": "9b6e0c77-f267-42fa-aeed-1fddf5e190b2",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796850696852
       }
     ]
   }
