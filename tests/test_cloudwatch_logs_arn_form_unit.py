@@ -737,7 +737,7 @@ def test_rule_b_accepts_fixed_pattern():
 
 
 # ---------------------------------------------------------------------------
-# Existing statements stay unchanged (task 1.5, R2.5, R3.1, R3.3, R6.5).
+# Existing statements stay unchanged (task 1.5, R3.1, R3.3, R6.5).
 #
 # The snapshot constants below were copied from the modules at commit 4a4edb4
 # (before this spec changed any module), as returned by ``load_template``. The
@@ -840,17 +840,6 @@ EXISTING_STATEMENT_SNAPSHOTS = [
     ("modules/pipeline/cloudformation-svc-role.yml", SNAPSHOT_CFN_SVC_LOG_GROUPS_LIMITED_CRUD),
 ]
 
-# The current actions of ManageEventRulesByResourcePrefix in pipeline-mgmt-role.yml (R2.5).
-SNAPSHOT_PIPELINE_MGMT_EVENTS_ACTIONS = [
-    "events:PutTargets",
-    "events:RemoveTargets",
-    "events:PutRule",
-    "events:DeleteRule",
-    "events:DescribeRule",
-    "events:TagResource",
-    "events:UntagResource",
-]
-
 # The Sids of statements with a logs: action in the modules this spec must not
 # touch (R3.3), per PLAN.md Section 3. apigw-cloudwatch-role.yml also appears in
 # the PLAN.md inventory, but it grants through an AWS managed policy and has no
@@ -887,26 +876,6 @@ def test_existing_statements_unchanged(relative_path, snapshot):
     assert matches[0] == snapshot, (
         f"{relative_path}: statement {snapshot['Sid']} changed. "
         f"Sid, Effect, Action, Resource, and Condition of existing statements must stay unchanged (R3.1)."
-    )
-
-
-def test_pipeline_mgmt_role_no_new_events_actions():
-    """pipeline-mgmt-role.yml gains no events: action in this spec (R2.5)."""
-    statements = _module_statements("modules/management-roles/pipeline-mgmt-role.yml")
-
-    rules = [s for s in statements if s.get("Sid") == "ManageEventRulesByResourcePrefix"]
-    assert len(rules) == 1
-    assert rules[0]["Action"] == SNAPSHOT_PIPELINE_MGMT_EVENTS_ACTIONS
-
-    events_actions = {
-        a
-        for s in statements
-        for a in _actions(s)
-        if a.lower().startswith("events:") or a == "*"
-    }
-    assert events_actions == set(SNAPSHOT_PIPELINE_MGMT_EVENTS_ACTIONS), (
-        f"events: actions in pipeline-mgmt-role.yml changed: "
-        f"{sorted(events_actions ^ set(SNAPSHOT_PIPELINE_MGMT_EVENTS_ACTIONS))}"
     )
 
 
@@ -1272,9 +1241,9 @@ CONSUMING_TEMPLATE_VERSIONS = [
     pytest.param("pipeline/template-pipeline-github.yml", "v2.0.7", id="template-pipeline-github"),
     pytest.param("pipeline/template-pipeline-s3-source.yml", "v2.0.2", id="template-pipeline-s3-source"),
     pytest.param("pipeline/template-pipeline-build-only.yml", "v2.0.8", id="template-pipeline-build-only"),
-    pytest.param("account/prefix-based-infrastructure.yml", "v2.0.3", id="prefix-based-infrastructure"),
-    pytest.param("service-role/template-service-role-pipeline.yml", "v0.0.20", id="template-service-role-pipeline"),
-    pytest.param("service-role/template-service-role-storage.yml", "v0.0.5", id="template-service-role-storage"),
+    pytest.param("account/prefix-based-infrastructure.yml", "v2.0.4", id="prefix-based-infrastructure"),
+    pytest.param("service-role/template-service-role-pipeline.yml", "v0.0.21", id="template-service-role-pipeline"),
+    pytest.param("service-role/template-service-role-storage.yml", "v0.0.6", id="template-service-role-storage"),
 ]
 
 

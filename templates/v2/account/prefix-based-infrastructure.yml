@@ -4,7 +4,7 @@ Description: "Combined prefix-based IAM Service Roles and Managed Policies for P
 # 63Klabs Atlantis DevOps Platform for AWS SAM Deployments
 # Prefix-Based Infrastructure Template
 # Author: Chad Kluck - 63klabs.net
-# Version: v2.0.3/2026-12-08
+# Version: v2.0.4/2026-12-09
 
 # Documentation, Issues/Feature Requests, Latest Updates, and Security Reports on GitHub:
 # https://github.com/63klabs/atlantis-sam-templates/

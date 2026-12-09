@@ -1,0 +1,353 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `tests/test_mgmt_role_events_rule_read_unit.py` with the module docstring (this spec, Requirements 1 to 4), the `sys.path` setup, `from tests.cfn_test_utils import load_template`, and the constants from design.md \"Test Design\" (`TEMPLATES_DIR`, `MODULES`, `EVENTS_SID`, `EXPECTED_EVENTS_ACTIONS`, `EXPECTED_RULE_RESOURCE`, `REQUIRED_COMMENT_PHRASES`, `FORBIDDEN_COMMENT_WORDS`, `CONSUMING_TEMPLATE_VERSIONS`). _(R4.1)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847388098
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847399263
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847428443
+      }
+    ],
+    "1.2 Add the local helpers `_statements`, `_flatten` (expands `Fn::If` branches and skips `{\"Ref\": \"AWS::NoValue\"}`), `_actions`, and `_comment_above`. Do not import helpers from `tests/test_cloudwatch_logs_arn_form_unit.py`. _(R4.1, design D1, D2)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847388385
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847431324
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847467736
+      }
+    ],
+    "1.3 Add `test_events_statement_exact` and `test_no_other_events_grant`, parametrized over `MODULES`, with the assertions in the design table. _(R1.1, R1.2, R2.2, R4.2, R4.3)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847388638
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847470044
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847493005
+      }
+    ],
+    "1.4 Add `test_events_statement_comment` (parametrized over `MODULES`) and `test_consuming_template_versions` (parametrized over `CONSUMING_TEMPLATE_VERSIONS`). _(R1.3, R1.4, R3.1, R4.4, R4.5)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847388884
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847495572
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847515826
+      }
+    ],
+    "1.5 Run the new file against the unchanged code and confirm the expected results: `test_events_statement_exact`, `test_events_statement_comment`, and `test_consuming_template_versions` fail for every parameter, and `test_no_other_events_grant` passes for both modules. Record the result in `task-notes.md`. _(design \"Task Ordering\" step 1)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847389083
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847518763
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847544684
+      }
+    ],
+    "2.1 `templates/v2/modules/management-roles/pipeline-mgmt-role.yml`: between the blank line after `Statement:` and `- Sid: ManageEventRulesByResourcePrefix`, add the four comment lines from design.md \"Module Design\". After `- events:UntagResource`, add `- events:ListTargetsByRule` and then `- events:ListTagsForResource`. Change nothing else. _(R1.1 to R1.4, R2.1, R2.3, R2.4)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847389451
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847548075
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847575623
+      }
+    ],
+    "2.2 `templates/v2/modules/management-roles/storage-mgmt-role.yml`: the same change to its `ManageEventRulesByResourcePrefix`, with the same comment text. _(R1.1 to R1.4, R2.1, R2.3, R2.4)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847389655
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847548973
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847576674
+      }
+    ],
+    "2.3 Confirm with `git diff --stat templates/v2/modules/` that each module shows exactly 6 insertions and 0 deletions, and that no other module changed. _(R2.1, R2.3)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847390013
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847581698
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847606815
+      }
+    ],
+    "3.1 Change only the `# Version:` line, using `<date>`:": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847390321
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847582393
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847605843
+      }
+    ],
+    "3.2 Run the new test file. Every test passes. _(R4.2 to R4.5)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847390598
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847609506
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847642333
+      }
+    ],
+    "4.1 `tests/test_cloudwatch_logs_arn_form_unit.py`:": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847390937
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847610553
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847640115
+      }
+    ],
+    "4.2 `tests/test_consuming_templates_artifacts_params_unit.py`: in `EXPECTED_VERSIONS`, change the three values to `v2.0.4`, `v0.0.21`, and `v0.0.6`. _(R3.3)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847391204
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847611515
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847641185
+      }
+    ],
+    "4.3 Confirm with `git diff tests/test_cloudwatch_logs_arn_form_unit.py tests/test_consuming_templates_artifacts_params_unit.py` that only the hunks in 4.1 and 4.2 appear, and that no other test was removed or weakened. _(R4.6)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847391420
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847645055
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847668734
+      }
+    ],
+    "5.1 Run the full suite in `.venv` (`pytest tests/`), including `tests/test_cfn_templates.py` (cfn-lint), `tests/test_cloudwatch_logs_arn_form_unit.py` (including `test_inline_policy_size` for both management roles), and the other management role tests. Confirm the suite passes with no new cfn-lint warnings, each new test runs in under 1 second, and the total run time stays close to the previous run. Record the counts and time in `task-notes.md`. _(R2.6, R4.7, R4.8)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847391726
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847672453
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847858326
+      }
+    ],
+    "5.2 Review `git diff templates/ tests/` and confirm:": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847391970
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847673124
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847859378
+      }
+    ],
+    "6.1 Update documentation for the modified templates, following design.md \"Documentation Design\". Read each file in full first and keep every blockquote and custom section:": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847392218
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847862425
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847903089
+      }
+    ],
+    "6.2 `CHANGELOG.md`, under `## v0.0.48 (unreleased)`, using the text in design.md \"Changelog Design\":": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847392452
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847863185
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847902039
+      }
+    ],
+    "6.3 Confirm with `git diff CHANGELOG.md docs/` that the changelog diff has additions only, and that every relative link added in 6.1 and 6.2 resolves. _(R5.4, R6.3)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847392743
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847905898
+      },
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847931819
+      }
+    ],
+    "7.1 After publishing the modules and templates to a test bucket, create a change set for the test account's prefix-based stack. Confirm only `PrefixBasedCloudFormationPipelineMgmtServiceRole` and `PrefixBasedCloudFormationStorageMgmtServiceRole` appear, each `Modify` with `Replacement: False`, then execute it. _(R2.5, R7.1, design step 1)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847392923
+      }
+    ],
+    "7.2 Run `simulate-principal-policy` for both roles and both read actions. Expect `allowed` on `rule/<prefix>-x` and `implicitDeny` on `rule/zzz-x`. _(R7.2, design step 2)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847393200
+      }
+    ],
+    "7.3 Create a `CREATE` change set for a test pipeline stack with `--role-arn` set to the pipeline management role, and read the results with `describe-events --change-set-name`. Confirm no `AWS::Events::Rule` row is `SKIPPED` because of `events:ListTargetsByRule` or `events:ListTagsForResource`. _(R7.3, design step 3)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847393443
+      }
+    ],
+    "7.4 Delete the change set from 7.3 and the empty `REVIEW_IN_PROGRESS` stack it left behind, after confirming the stack has no resources. _(R7.4, design step 4)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847393643
+      }
+    ],
+    "7.5 Optional: search CloudTrail for `ListTargetsByRule` with `errorCode` `AccessDenied` from either management role. If denied deletes are confirmed, add one sentence to the changelog entry from 6.2. _(R6.4, R7.5, design step 5)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847393912
+      }
+    ],
+    "7.6 Record all results in `task-notes.md`. The release does not proceed until 7.1 to 7.4 pass. _(R7.1 to R7.4)_": [
+      {
+        "executionId": "2954dc5b-54a2-44c0-9131-d59f361e8afe",
+        "chatSessionId": "sess_f00b2069-72ab-4a39-a8f0-f97bfefbecd9",
+        "timestamp": 1796847394234
+      }
+    ]
+  }
+}

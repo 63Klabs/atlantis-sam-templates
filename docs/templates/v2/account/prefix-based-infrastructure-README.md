@@ -2,7 +2,7 @@
 
 Combined prefix-based IAM Service Roles and Managed Policies for Pipeline and Storage management, plus optional shared Cache-Data resources — Assembled from reusable modules.
 
-**Version:** v2.0.3/2026-12-08  
+**Version:** v2.0.4/2026-12-09  
 **Template:** [templates/v2/account/prefix-based-infrastructure.yml](../../../../templates/v2/account/prefix-based-infrastructure.yml)
 
 ## Overview
@@ -334,7 +334,7 @@ All resources are assembled from module snippets via `AWS::Include`.
 
 Type: AWS::IAM::Role (via AWS::Include)
 
-Prefix-scoped CloudFormation service role for Pipeline Management, assumed by `cloudformation.amazonaws.com`. Includes `LogGroupsDescribeAll`, which grants `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type) so CloudFormation Early Validation can check for existing log groups.
+Prefix-scoped CloudFormation service role for Pipeline Management, assumed by `cloudformation.amazonaws.com`. Includes `LogGroupsDescribeAll`, which grants `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type) so CloudFormation Early Validation can check for existing log groups. `ManageEventRulesByResourcePrefix` includes the read-only `events:ListTargetsByRule` and `events:ListTagsForResource` actions, so CloudFormation Early Validation can check for existing EventBridge rules.
 
 **Module Source:** `templates/v2/modules/management-roles/pipeline-mgmt-role.yml`
 
@@ -350,7 +350,7 @@ Managed policy granting `iam:PassRole` for the pipeline management service role.
 
 Type: AWS::IAM::Role (via AWS::Include)
 
-Prefix-scoped CloudFormation service role for Storage Management. Its S3 module read access (`S3ModuleBucketGetObject`) grants namespace-wide read, covering the `cache-data/` module path. Includes `LogGroupsDescribeAll`, which grants `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type).
+Prefix-scoped CloudFormation service role for Storage Management. Its S3 module read access (`S3ModuleBucketGetObject`) grants namespace-wide read, covering the `cache-data/` module path. Includes `LogGroupsDescribeAll`, which grants `logs:DescribeLogGroups` on `*` (list-only, the action has no resource type). `ManageEventRulesByResourcePrefix` includes the read-only `events:ListTargetsByRule` and `events:ListTagsForResource` actions, so CloudFormation Early Validation can check for existing EventBridge rules.
 
 **Module Source:** `templates/v2/modules/management-roles/storage-mgmt-role.yml`
 

@@ -62,6 +62,10 @@ Properties:
       Version: "2012-10-17"
       Statement:
 
+      # events:ListTargetsByRule and events:ListTagsForResource are read-only (List) actions
+      # on rules this role already manages. The AWS::Events::Rule resource handler uses them
+      # to read a rule, and uses ListTargetsByRule to delete a rule. CloudFormation Early
+      # Validation uses ListTargetsByRule to check whether a rule already exists (GitHub #13).
       - Sid: ManageEventRulesByResourcePrefix
         Effect: Allow
         Action:
@@ -72,6 +76,8 @@ Properties:
         - events:DescribeRule
         - events:TagResource
         - events:UntagResource
+        - events:ListTargetsByRule
+        - events:ListTagsForResource
         Resource:
         - Fn::Sub: "arn:aws:events:${AWS::Region}:${AWS::AccountId}:rule/${Prefix}-*"
 

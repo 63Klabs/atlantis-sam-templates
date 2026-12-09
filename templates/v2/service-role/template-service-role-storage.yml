@@ -5,7 +5,7 @@ Description: "Prefix-based IAM Role and Managed Policy for Atlantis Service Role
 # Atlantis for AWS SAM Deployments
 # Service Role Infrastructure Template 
 # Author: Chad Kluck - 63klabs.net
-# Version: v0.0.5/2026-12-08
+# Version: v0.0.6/2026-12-09
 
 # Deprecation Notice: It is recommended to instead deploy prefix-based-infrastructure at the account level. 
 

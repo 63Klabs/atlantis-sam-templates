@@ -413,6 +413,16 @@
         "executionId": "36c774b3-671c-41ab-bdef-3b56588593cf",
         "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
         "timestamp": 1796831407936
+      },
+      {
+        "executionId": "bb592bee-3c97-43b3-becd-3434ca4c2d1a",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796845055045
+      },
+      {
+        "executionId": "bb592bee-3c97-43b3-becd-3434ca4c2d1a",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796845356676
       }
     ],
     "7.3 Update the account-wide stack through a change set. Confirm `Modify` on `CloudFormationCodeBuildPolicy` with `Replacement: False` and output changes only, then execute. _(R8.1, design step 3)_": [
@@ -437,6 +447,16 @@
         "executionId": "36c774b3-671c-41ab-bdef-3b56588593cf",
         "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
         "timestamp": 1796831408475
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846034863
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846086424
       }
     ],
     "7.5 Confirm `list-exports` shows the five `ManagedPolicyForPipeline-` names and no `ProjectPipeline-` policy exports, and that each `*PolicyName` output value is found by `aws iam get-policy` under `RolePath`. _(R8.5, design step 5)_": [
@@ -449,6 +469,16 @@
         "executionId": "36c774b3-671c-41ab-bdef-3b56588593cf",
         "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
         "timestamp": 1796831408789
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846089553
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846130120
       }
     ],
     "7.6 Create and execute a change set that adds `<deployment id>-Test` with the tagged pipeline CloudFormation service role. Confirm it succeeds with no `AccessDenied` for `codebuild:BatchGetProjects`. _(R8.2, design step 6)_": [
@@ -461,6 +491,16 @@
         "executionId": "36c774b3-671c-41ab-bdef-3b56588593cf",
         "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
         "timestamp": 1796831409027
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846135844
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846255925
       }
     ],
     "7.7 Run the `simulate-principal-policy` checks: `allowed` for the role's own project name, `implicitDeny` for another deployment's name and for an untagged role. If the simulator result is inconclusive, repeat 7.6 with another deployment's project name and expect `AccessDenied`. _(R8.4, design step 7)_": [
@@ -473,6 +513,16 @@
         "executionId": "36c774b3-671c-41ab-bdef-3b56588593cf",
         "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
         "timestamp": 1796831409339
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846258913
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846341302
       }
     ],
     "7.8 Delete the test stack and any remaining change sets. Record all results in `task-notes.md`. The release does not proceed until 7.1 and 7.4 to 7.7 pass. _(R8.6, R8.7, design step 8)_": [
@@ -485,6 +535,16 @@
         "executionId": "36c774b3-671c-41ab-bdef-3b56588593cf",
         "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
         "timestamp": 1796831409575
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846344461
+      },
+      {
+        "executionId": "172cc496-a34d-4901-8ec3-0fb1fb53985b",
+        "chatSessionId": "sess_d93fb22b-f2e2-4209-8eb0-e37cd5276d1d",
+        "timestamp": 1796846549035
       }
     ]
   }

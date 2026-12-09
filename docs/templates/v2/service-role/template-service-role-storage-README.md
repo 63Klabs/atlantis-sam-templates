@@ -2,8 +2,8 @@
 
 Prefix-based IAM service role for deploying and managing storage infrastructure (S3, DynamoDB).
 
-**Version:** v0.0.5  
-**Last Updated:** 2026-12-08  
+**Version:** v0.0.6  
+**Last Updated:** 2026-12-09  
 **Template:** [templates/v2/service-role/template-service-role-storage.yml](../../../../templates/v2/service-role/template-service-role-storage.yml)
 
 > **NOTE:** This template is deprecated in favor of deploying prefix-based infrastructure during account administration set-up. Account Admins, see: [Atlantis DevOps Platform Administration Guide](https://github.com/63Klabs/atlantis-platform-admin)
@@ -309,8 +309,9 @@ CloudFormation service role for deploying and managing storage infrastructure.
 
 1. **EventBridge Rules** (`ManageEventRulesByResourcePrefix`)
    - Full management of EventBridge rules matching `${Prefix}-*`
-   - Actions: PutTargets, RemoveTargets, PutRule, DeleteRule, DescribeRule, TagResource, UntagResource
+   - Actions: PutTargets, RemoveTargets, PutRule, DeleteRule, DescribeRule, TagResource, UntagResource, ListTargetsByRule, ListTagsForResource
    - Scoped to: `arn:aws:events:${Region}:${Account}:rule/${Prefix}-*`
+   - `ListTargetsByRule` and `ListTagsForResource` are read-only. CloudFormation Early Validation uses `ListTargetsByRule` to check whether a rule already exists, and the `AWS::Events::Rule` resource handler uses both to read rules and `ListTargetsByRule` to delete them
    - Use case: S3 event notifications to Lambda
 
 2. **CloudFormation Stacks** (`ManageCloudFormationStacksByResourcePrefix`)
