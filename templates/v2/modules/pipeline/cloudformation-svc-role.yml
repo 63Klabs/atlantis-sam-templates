@@ -368,6 +368,5 @@ Properties:
               - lambda:GetLayerVersion
             Effect: Allow
             Resource:
-              - Fn::Sub:
-                  - arn:aws:lambda:${AWS::Region}:094274105915:layer:AWSLambdaPowertoolsTypeScriptV2:*
-                  # 094274105915 is used across all commercial regions and does not require a mapping
+              - Fn::Sub: arn:aws:lambda:${AWS::Region}:094274105915:layer:AWSLambdaPowertoolsTypeScriptV2:*
+                # 094274105915 is used across all commercial regions and does not require a mapping
