@@ -14,6 +14,12 @@ When deploying to other regions you may need to [self-host under certain deploym
 
 The Atlantis Templates Repository is free and open source. Templates and build/deploy scripts for both CodePipeline and GitHub Pipeline are available from the [Atlantis SAM Templates repository on GitHub](https://github.com/63Klabs/atlantis-sam-templates).
 
+## v0.0.49 (2026-12-18)
+
+### Added
+
+- **Pipeline: modules/pipeline/cloudformation-svc-role.yml** Added `sid: LambdaLayersGetLayerForPowertoolsTypeScriptV2FromAWS` with `Action: lambda:GetLayerVersion` and `Resource: arn:aws:lambda:${AWS::Region}:094274105915:layer:AWSLambdaPowertoolsTypeScriptV2:*` so that the PowerTools layer can be used. 
+
 ## v0.0.48 (2026-12-09)
 
 ### Fixed
